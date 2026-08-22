@@ -1,0 +1,13 @@
+---
+title: "About"
+---
+
+## About This Site
+
+This website is built with [Quarto](https://quarto.org) and collects my
+research materials and notes.
+
+### Contact
+
+- GitHub: [joeychenjianzhi](https://github.com/joeychenjianzhi)
+- Email: [joeyjianzhichen@gmail.com](mailto:joeyjianzhichen@gmail.com)

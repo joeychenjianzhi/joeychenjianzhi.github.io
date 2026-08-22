@@ -1,0 +1,11 @@
+---
+title: "Research"
+---
+
+## Research Interests
+
+Describe your research interests and directions here.
+
+### Ongoing Work
+
+List projects, papers, or collaborations here, with links if available.

@@ -1,0 +1,36 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+    - research.qmd
+    - notes.qmd
+    - about.qmd
+
+website:
+  title: "Joey Chen 陈剑知"
+  navbar:
+    right:
+      - href: index.qmd
+        text: Introduction
+      - href: research.qmd
+        text: Research
+      - href: notes.qmd
+        text: Notes
+      - href: about.qmd
+        text: About
+      - icon: github
+        href: https://github.com/joeychenjianzhi
+        aria-label: GitHub
+      - icon: envelope
+        href: mailto:joeyjianzhichen@gmail.com
+        aria-label: Email
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    title-block-banner: true
+    toc: false
+    lang: en
+    anchor-sections: false

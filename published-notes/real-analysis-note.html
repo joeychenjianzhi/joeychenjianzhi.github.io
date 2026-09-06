@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="keywords" content="实分析, Lebesgue 积分, 测度论">
+<meta name="description" content="复旦大学实分析课程笔记整理，涵盖 Lebesgue 积分与测度论等内容。">
+
+<title>Real Analysis – Joey Chen 陈剑知</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-172ba59bd5e0b52282274ba0c0cc16fc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="floating nav-fixed note-page quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Joey Chen 陈剑知</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Introduction</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../research.html"> 
+<span class="menu-text">Research</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../notes.html"> 
+<span class="menu-text">Notes</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/joeychenjianzhi"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="mailto:joeyjianzhichen@gmail.com"> <i class="bi bi-envelope" role="img" aria-label="Email">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<header id="title-block-header" class="quarto-title-block default toc-left page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">Real Analysis</h1>
+                  <div>
+        <div class="description">
+          复旦大学实分析课程笔记整理，涵盖 Lebesgue 积分与测度论等内容。
+        </div>
+      </div>
+                          <div class="quarto-categories">
+                <div class="quarto-category">数学</div>
+              </div>
+                  </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      
+    
+      
+    </div>
+    
+
+  <div>
+    <div class="keywords">
+      <div class="block-title">Keywords</div>
+      <p>实分析, Lebesgue 积分, 测度论</p>
+    </div>
+  </div>
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">目录</h2>
+   
+  <ul class="collapse">
+  <li><a href="#实分析笔记" id="toc-实分析笔记" class="nav-link active" data-scroll-target="#实分析笔记">实分析笔记</a>
+  <ul class="collapse">
+  <li><a href="#一n-维欧氏空间的基本概念" id="toc-一n-维欧氏空间的基本概念" class="nav-link" data-scroll-target="#一n-维欧氏空间的基本概念">一、N 维欧氏空间的基本概念</a></li>
+  <li><a href="#二r¹-上开集的构造与-cantor-集" id="toc-二r¹-上开集的构造与-cantor-集" class="nav-link" data-scroll-target="#二r¹-上开集的构造与-cantor-集">二、R¹ 上开集的构造与 Cantor 集</a></li>
+  <li><a href="#三特征函数与集列的极限" id="toc-三特征函数与集列的极限" class="nav-link" data-scroll-target="#三特征函数与集列的极限">三、特征函数与集列的极限</a></li>
+  <li><a href="#四阶梯函数" id="toc-四阶梯函数" class="nav-link" data-scroll-target="#四阶梯函数">四、阶梯函数</a></li>
+  <li><a href="#五零集" id="toc-五零集" class="nav-link" data-scroll-target="#五零集">五、零集</a></li>
+  <li><a href="#六阶梯函数单调列的基本引理" id="toc-六阶梯函数单调列的基本引理" class="nav-link" data-scroll-target="#六阶梯函数单调列的基本引理">六、阶梯函数单调列的基本引理</a></li>
+  <li><a href="#七l-可积的基本函数bl-类" id="toc-七l-可积的基本函数bl-类" class="nav-link" data-scroll-target="#七l-可积的基本函数bl-类">七、L-可积的基本函数（BL 类）</a></li>
+  <li><a href="#八可测函数与可积函数l-类" id="toc-八可测函数与可积函数l-类" class="nav-link" data-scroll-target="#八可测函数与可积函数l-类">八、可测函数与可积函数（L 类）</a></li>
+  <li><a href="#九l-积分的三大极限定理" id="toc-九l-积分的三大极限定理" class="nav-link" data-scroll-target="#九l-积分的三大极限定理">九、L 积分的三大极限定理</a></li>
+  <li><a href="#十依测度收敛" id="toc-十依测度收敛" class="nav-link" data-scroll-target="#十依测度收敛">十、依测度收敛</a></li>
+  <li><a href="#十一测度的扩张与-carathéodory-条件" id="toc-十一测度的扩张与-carathéodory-条件" class="nav-link" data-scroll-target="#十一测度的扩张与-carathéodory-条件">十一、测度的扩张与 Carathéodory 条件</a></li>
+  <li><a href="#十二卷积与磨光逼近" id="toc-十二卷积与磨光逼近" class="nav-link" data-scroll-target="#十二卷积与磨光逼近">十二、卷积与磨光逼近</a></li>
+  <li><a href="#十三二重积分与-fubini-定理框架" id="toc-十三二重积分与-fubini-定理框架" class="nav-link" data-scroll-target="#十三二重积分与-fubini-定理框架">十三、二重积分与 Fubini 定理（框架）</a></li>
+  </ul></li>
+  </ul>
+</nav>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+    </div>
+<!-- main -->
+<main class="content quarto-banner-title-block" id="quarto-document-content">
+
+
+
+
+
+<section id="实分析笔记" class="level1">
+<h1>实分析笔记</h1>
+<blockquote class="blockquote">
+<p><strong>简介</strong>：复旦大学实分析课程手写笔记整理，内容涵盖欧氏空间点集拓扑、开集构造与 Cantor 集、特征函数与集列极限、阶梯函数、零集、Lebesgue 积分的构造（阶梯函数 → BL 类 → L 类）、三大极限定理（Levi、Fatou、Lebesgue 控制收敛）、依测度收敛、测度扩张（Carathéodory 条件）以及卷积磨光逼近等。</p>
+</blockquote>
+<section id="一n-维欧氏空间的基本概念" class="level2">
+<h2 data-anchor-id="一n-维欧氏空间的基本概念">一、N 维欧氏空间的基本概念</h2>
+<p>设 <span class="math inline">\(x=(x_1,\dots,x_N)\)</span>，<span class="math inline">\(y=(y_1,\dots,y_N)\in E^N\)</span>，定义映射 <span class="math inline">\(\rho:E^N\times E^N\to[0,+\infty)\)</span>：</p>
+<p><span class="math display">\[
+\rho(x,y)=\left(\sum_{i=1}^{N}(x_i-y_i)^2\right)^{1/2}
+\]</span></p>
+<p>称 <span class="math inline">\(\mathbb{R}^N:=(E^N,\rho)\)</span> 为 <strong>N 维欧氏空间</strong>，<span class="math inline">\(\rho\)</span> 为 <span class="math inline">\(\mathbb{R}^N\)</span> 上的（欧氏）度量（距离）。</p>
+<p><span class="math inline">\(\mathbb{R}^N\)</span> 上的距离 <span class="math inline">\(\rho\)</span> 有三条基本性质：</p>
+<ol type="1">
+<li><strong>非负性</strong>：<span class="math inline">\(\rho(x,y)\ge 0\)</span>，且 <span class="math inline">\(\rho(x,y)=0\iff x=y\)</span>；</li>
+<li><strong>对称性</strong>：<span class="math inline">\(\rho(x,y)=\rho(y,x)\)</span>；</li>
+<li><strong>三角不等式</strong>：<span class="math inline">\(\rho(x,y)\le \rho(x,z)+\rho(y,z)\)</span>。</li>
+</ol>
+<p>用距离定义 <span class="math inline">\(\delta\)</span>-球（邻域），进而可以建立<strong>极限、内点、外点、边界点、开集、闭集、聚点、导集、有界集</strong>等一系列拓扑概念。</p>
+<blockquote class="blockquote">
+<p>聚点的刻画：<span class="math inline">\(x\)</span> 是 <span class="math inline">\(E\)</span> 的聚点 <span class="math inline">\(\iff\)</span> <span class="math inline">\(x\)</span> 的任何 <span class="math inline">\(\delta\)</span>-球邻域中总有 <span class="math inline">\(E\)</span> 中异于 <span class="math inline">\(x\)</span> 的点。</p>
+</blockquote>
+<p>常用记号：</p>
+<ul>
+<li><strong>导集</strong>：<span class="math inline">\(E^d:=\{x\mid x\text{ 为 }E\text{ 的聚点}\}\)</span></li>
+<li><strong>闭包</strong>：<span class="math inline">\(\overline{E}:=E\cup E^d\)</span></li>
+<li><strong>边界</strong>：<span class="math inline">\(\partial E:=\{x\mid x\text{ 为 }E\text{ 的边界点}\}\)</span></li>
+</ul>
+</section>
+<section id="二r¹-上开集的构造与-cantor-集" class="level2">
+<h2 data-anchor-id="二r¹-上开集的构造与-cantor-集">二、R¹ 上开集的构造与 Cantor 集</h2>
+<section id="开集构造定理" class="level3">
+<h3 data-anchor-id="开集构造定理">2.1 开集构造定理</h3>
+<p><strong>定理 1.5.1（开集构造定理）</strong>：<span class="math inline">\(\mathbb{R}^1\)</span> 的任一非空开集 <span class="math inline">\(U\)</span> 都可表示为有限个或可列个互不相交的开区间的并（开区间 <span class="math inline">\((a,b)\)</span> 允许 <span class="math inline">\(a=-\infty\)</span>，<span class="math inline">\(b=+\infty\)</span>），且这种表示是唯一的。</p>
+<p>证明依赖两个引理：</p>
+<ul>
+<li><p><strong>引理 ①</strong>：<span class="math inline">\(U\)</span> 至少有一个构成区间。（<span class="math inline">\(\mathbb{R}^1\)</span> 上互不相交的开区间簇至多为可列个——利用每个开区间含一个有理点，构造与 <span class="math inline">\(\mathbb{Q}\)</span> 子集的一一对应。）</p></li>
+<li><p><strong>引理 ②</strong>：设 <span class="math inline">\(x_0\in U\)</span>，则 <span class="math inline">\(x_0\)</span> 属于且仅属于 <span class="math inline">\(U\)</span> 的一个构成区间。具体地，令</p>
+<p><span class="math display">\[
+a:=\inf\{c\mid x_0\in(c,d)\subset U\},\qquad b:=\sup\{d\mid x_0\in(c,d)\subset U\},
+\]</span></p>
+<p>则 <span class="math inline">\((a,b)\)</span> 即为含 <span class="math inline">\(x_0\)</span> 的构成区间。</p></li>
+</ul>
+<p><strong>唯一性</strong>：构成区间由点唯一确定，故分解唯一。（原注：“最后证明唯一性”）</p>
+</section>
+<section id="cantor康托完全集" class="level3">
+<h3 data-anchor-id="cantor康托完全集">2.2 Cantor（康托）完全集</h3>
+<p><strong>定义</strong>：没有孤立点的闭集称为<strong>完全集</strong>。（孤立点：<span class="math inline">\(x_0\in E\)</span>，<span class="math inline">\(\exists\,\delta&gt;0\)</span>，<span class="math inline">\(B(x_0,\delta)\)</span> 中除了 <span class="math inline">\(x_0\)</span> 外无 <span class="math inline">\(E\)</span> 中其它点，即 <span class="math inline">\(B(x_0,\delta)\cap E=\{x_0\}\)</span>，则称 <span class="math inline">\(x_0\)</span> 为 <span class="math inline">\(E\)</span> 的一个孤立点。）</p>
+<p><strong>定理</strong>：<span class="math inline">\(F\)</span> 为完全集 <span class="math inline">\(\iff F=F^d\)</span>。</p>
+<blockquote class="blockquote">
+<p>说明：<span class="math inline">\(F=F^d\)</span> 既说明 <span class="math inline">\(F\)</span> 中所有点都是聚点（没有孤立点），又说明所有聚点都在 <span class="math inline">\(F\)</span> 中（是闭集）。</p>
+</blockquote>
+<p><strong>开集与闭集的对偶</strong>：若闭集 <span class="math inline">\(F\)</span> 有聚点不在 <span class="math inline">\(F\)</span> 中则矛盾——<span class="math inline">\(F^c\)</span> 是开集 <span class="math inline">\(\iff\)</span> 所有”极限点”的补关系成立：<span class="math inline">\(x_0\in F^c\)</span> 且 <span class="math inline">\(x_0\)</span> 为 <span class="math inline">\(F\)</span> 的聚点（极限点）不能成立；等价地，<span class="math inline">\(F\)</span> 的所有聚点都在 <span class="math inline">\(F\)</span> 中。开集：所有点都是内点。</p>
+<p><strong>Cantor 集 <span class="math inline">\(P\)</span> 的性质</strong>：</p>
+<ol type="1">
+<li><span class="math inline">\(P\)</span> 为完全集：每个聚点都 <span class="math inline">\(\in P\)</span>，且无孤立点（由三分区间构造过程可知）。</li>
+<li><span class="math inline">\(P\)</span> 为<strong>疏朗集</strong>：<span class="math inline">\(\overline{P}\,(=P)\)</span> 不包含任何区间（没有内点）。不包含任何区间的闭集称为疏朗集。</li>
+</ol>
+</section>
+</section>
+<section id="三特征函数与集列的极限" class="level2">
+<h2 data-anchor-id="三特征函数与集列的极限">三、特征函数与集列的极限</h2>
+<section id="特征函数" class="level3">
+<h3 data-anchor-id="特征函数">3.1 特征函数</h3>
+<p>设 <span class="math inline">\(\Omega\)</span> 为基本集，<span class="math inline">\(A\subset\Omega\)</span>，定义在 <span class="math inline">\(\Omega\)</span> 上的函数</p>
+<p><span class="math display">\[
+1_A(x)=\begin{cases}1, &amp; x\in A\\ 0, &amp; x\notin A\end{cases}
+\]</span></p>
+<p>称为 <span class="math inline">\(A\)</span> 的<strong>特征函数</strong>。</p>
+<p>记 <span class="math inline">\(F\)</span> 为 <span class="math inline">\(\Omega\)</span> 上值域为 <span class="math inline">\(\{0,1\}\)</span> 的函数组成的集合，则 <span class="math inline">\(\varphi:A\mapsto 1_A\)</span> 确定了一个从 <span class="math inline">\(2^\Omega\)</span> 到 <span class="math inline">\(F\)</span> 的映射，为单射，且为满射。</p>
+<p><span class="math display">\[
+\forall g\in F,\quad G=\{x\in\Omega\mid g(x)=1\},\quad 1_G=g.
+\]</span></p>
+<p>即每个 <span class="math inline">\(g\in F\)</span> 都被”取到”。</p>
+<p><strong>性质</strong>：</p>
+<ol type="1">
+<li><span class="math inline">\(A=\Omega\iff 1_A(x)\equiv 1\)</span>；<span class="math inline">\(A=\varnothing\iff 1_A(x)\equiv 0\)</span>。</li>
+<li><span class="math inline">\(A\subset B\)</span> 当且仅当 <span class="math inline">\(1_A\le 1_B\)</span>（即 <span class="math inline">\(1_A(x)\le 1_B(x),\ x\in\Omega\)</span>）；<span class="math inline">\(A=B\)</span> 当且仅当 <span class="math inline">\(1_A=1_B\)</span>。</li>
+<li><span class="math inline">\(A=\bigcup_{h\in H}A_h\)</span> 当且仅当 <span class="math inline">\(1_A(x)=\max\{1_{A_h}(x)\mid h\in H\}\)</span>，<span class="math inline">\(x\in\Omega\)</span>。</li>
+<li><span class="math inline">\(A=\bigcap_{h\in H}A_h\)</span> 当且仅当 <span class="math inline">\(1_A(x)=\min\{1_{A_h}(x)\mid h\in H\}\)</span>，<span class="math inline">\(x\in\Omega\)</span>。</li>
+<li><span class="math inline">\(1_{A^c}(x)=1-1_A(x)\)</span>，<span class="math inline">\(x\in\Omega\)</span>。</li>
+<li><span class="math inline">\(\{A_n\}\)</span> 单调增，则 <span class="math inline">\(\lim_n 1_{A_n}=1_{\lim A_n}\)</span>，其中 <span class="math inline">\(\lim A_n=\bigcup_{k} A_k\)</span>（另一同理）；<span class="math inline">\(m\)</span> 增大时 <span class="math inline">\(\sup\{\cdot\}\)</span> 范围增大，<span class="math inline">\(\sup\{f_k(x)\mid k\ge m\}\)</span> 单调减小。</li>
+</ol>
+<p>由上，</p>
+<p><span class="math display">\[
+(\limsup_n f_n)(x)=\lim_{m\to\infty}\big(\sup\{f_k(x)\mid k\ge m\}\big)\quad(\text{单调减})
+\]</span></p>
+<p><span class="math display">\[
+(\liminf_n f_n)(x)=\lim_{m\to\infty}\big(\inf\{f_k(x)\mid k\ge m\}\big)\quad(\text{单调增})
+\]</span></p>
+<p>若 <span class="math inline">\(1_A=\limsup_n 1_{A_n}\)</span>，则称 <span class="math inline">\(A\)</span> 为集列 <span class="math inline">\(\{A_n\}\)</span> 的<strong>上限集</strong>；若 <span class="math inline">\(1_A=\liminf_n 1_{A_n}\)</span>，称 <span class="math inline">\(A\)</span> 为<strong>下限集</strong>，记：</p>
+<ol type="1">
+<li><span class="math inline">\(\limsup_n A_n=\{x\in\Omega\mid x\text{ 属于无限多个 }A_n\}=:A\)</span></li>
+<li><span class="math inline">\(\liminf_n A_n=\{x\in\Omega\mid \text{除有限个下标 }n\text{ 外},\,x\text{ 属于每个 }A_n\}=:B\)</span></li>
+<li><span class="math inline">\(\liminf_n A_n\subset\limsup_n A_n\)</span></li>
+<li><span class="math inline">\(\{A_n\}\)</span> 单调增：<span class="math inline">\(\lim_n A_n=\bigcup_{n=1}^{\infty}A_n\)</span>；<span class="math inline">\(\{A_n\}\)</span> 单调减：<span class="math inline">\(\lim_n A_n=\bigcap_{n=1}^{\infty}A_n\)</span>。</li>
+</ol>
+</section>
+<section id="上限集与下限集刻画的证明" class="level3">
+<h3 data-anchor-id="上限集与下限集刻画的证明">3.2 上限集与下限集刻画的证明</h3>
+<p><strong>1° 记 <span class="math inline">\(Z:=\limsup_n A_n\)</span>。</strong></p>
+<p>先证 <span class="math inline">\(Z\subset A\)</span>，即 <span class="math inline">\(\limsup_n A_n\subset\{x\in\Omega\mid x\text{ 属于无限多个 }A_n\}\)</span>。</p>
+<p>即证：对 <span class="math inline">\(x_0\in\limsup_n A_n\)</span>，<span class="math inline">\(x_0\)</span> 属于无限多个 <span class="math inline">\(A_n\)</span>。</p>
+<p>反证法：假设 <span class="math inline">\(x_0\)</span> 只属于有限个 <span class="math inline">\(A_n\)</span>，那么 <span class="math inline">\(\exists\,M\)</span>，当 <span class="math inline">\(m&gt;M\)</span> 时，<span class="math inline">\(1_{A_m}(x_0)=0\)</span>。于是</p>
+<p><span class="math display">\[
+\limsup_n 1_{A_n}(x_0)=\lim_{m\to\infty}\big(\sup\{1_{A_k}(x_0)\mid k\ge m\}\big)=0,
+\]</span></p>
+<p>则 <span class="math inline">\(\limsup_n 1_{A_n}(x_0)=0\ne 1_A(x_0)\)</span>——即 <span class="math inline">\(x_0\)</span> 一定不在 <span class="math inline">\(A\)</span> 里面，矛盾。</p>
+<p>再证 <span class="math inline">\(A\subset Z\)</span>：即 <span class="math inline">\(x\)</span> 属于无限多个 <span class="math inline">\(A_n\Rightarrow x\in\limsup_n A_n\)</span>，即 <span class="math inline">\(1_A(x)=1\)</span> 时</p>
+<p><span class="math display">\[
+\limsup_n 1_{A_n}(x_0)=\lim_{m\to\infty}\big(\sup\{1_{A_k}(x_0)\mid k\ge m\}\big)=1.
+\]</span></p>
+<p>不存在 <span class="math inline">\(M\)</span> 使 <span class="math inline">\(m&gt;M\)</span> 时 <span class="math inline">\(1_{A_m}(x_0)=0\)</span>（因为 <span class="math inline">\(x_0\)</span> 属于无限多个 <span class="math inline">\(A_n\)</span>），则 <span class="math inline">\(1_Z(x_0)=1\)</span>，<span class="math inline">\(x_0\in\limsup_n A_n\)</span>。得证！</p>
+<p><strong>2° 记 <span class="math inline">\(Y:=\liminf_n A_n\)</span>。</strong></p>
+<p>先证 <span class="math inline">\(Y\subset B\)</span>，即 <span class="math inline">\(\liminf_n A_n\subset\{x\mid x\text{ 属于除有限个 }n\text{ 以外的所有 }A_n\}\)</span>。</p>
+<p>若 <span class="math inline">\(x_0\in\liminf_n A_n\)</span>，则</p>
+<p><span class="math display">\[
+\liminf_n 1_{A_n}(x_0)=\lim_{m}\big(\inf\{1_{A_k}(x_0)\mid k\ge m\}\big)=1,
+\]</span></p>
+<p>这说明 <span class="math inline">\(\exists\,M\)</span>，当 <span class="math inline">\(m\ge M\)</span> 时 <span class="math inline">\(1_{A_k}(x_0)\equiv 1\ (k\ge m)\)</span>，即 <span class="math inline">\(x_0\in A_k\ \forall k\ge m\)</span>——除有限个外都属于，<span class="math inline">\(\Rightarrow x_0\in B\)</span>。</p>
+<p>再证 <span class="math inline">\(B\subset Y\)</span>：即 <span class="math inline">\(x\)</span> 属于除有限个外的所有 <span class="math inline">\(A_n\)</span> <span class="math inline">\(\Rightarrow x\in\liminf_n A_n\)</span>。同理，略。</p>
+<p><strong>3°</strong> <span class="math inline">\(\liminf_n A_n\subset\limsup_n A_n\)</span>：显然，<span class="math inline">\(A\subset B\Leftarrow\)</span>（<span class="math inline">\(x\)</span> 属于除有限个 <span class="math inline">\(n\)</span> 以外的所有 <span class="math inline">\(A_n\)</span> <span class="math inline">\(\Rightarrow\)</span> <span class="math inline">\(x\)</span> 属于无限多个 <span class="math inline">\(A_n\)</span>）。得证！</p>
+<p><strong>4°</strong> 若 <span class="math inline">\(\{A_n\}\)</span> 单调增，<span class="math inline">\(\lim_n A_n=\bigcup_{n=1}^{\infty}A_n\)</span>，即 <span class="math inline">\(\limsup_n 1_{A_n}(x)=\liminf_n 1_{A_n}(x)\)</span>。</p>
+</section>
+</section>
+<section id="四阶梯函数" class="level2">
+<h2 data-anchor-id="四阶梯函数">四、阶梯函数</h2>
+<p>特征函数还能表示简单函数；可积函数都能用简单函数列逼近。</p>
+<p><strong>定义（阶梯函数）</strong>：设 <span class="math inline">\(\mathbb{R}^1\)</span> 的一个取定区间 <span class="math inline">\(I\)</span> 为基本集。设 <span class="math inline">\(w:I\to\mathbb{R}^1\)</span>，若存在有限集 <span class="math inline">\(D:=\{x_1,x_2,\dots,x_m\}\subset\overline{I}\)</span>（<span class="math inline">\(I\)</span> 在 <span class="math inline">\(\mathbb{R}^1\)</span> 的闭包），</p>
+<p><span class="math display">\[
+-\infty&lt;x_1&lt;x_2&lt;\dots&lt;x_m&lt;+\infty,
+\]</span></p>
+<p>使 <span class="math inline">\(w\)</span> 在每个区间 <span class="math inline">\(J_k:=(x_k,x_{k+1})\)</span> 上的取值为常数 <span class="math inline">\(c_k\)</span>，<span class="math inline">\(k=1,2,\dots,m-1\)</span>，而在 <span class="math inline">\(I\setminus[x_1,x_m]\)</span> 取值为 <span class="math inline">\(0\)</span>，则称 <span class="math inline">\(w\)</span> 为 <span class="math inline">\(I\)</span> 上的<strong>阶梯函数</strong>，称 <span class="math inline">\(D\)</span> 为 <span class="math inline">\(I\)</span>（关于 <span class="math inline">\(w\)</span>）的一个<strong>划分</strong>。</p>
+<p><strong>例</strong>：设 <span class="math inline">\(A_k\)</span> 为 <span class="math inline">\(I\)</span> 的有界子区间，<span class="math inline">\(k=1,2,\dots,n\)</span>，其中任意两个子区间不相交，则 <span class="math inline">\(n\)</span> 个特征函数 <span class="math inline">\(1_{A_1},\dots,1_{A_n}\)</span> 的线性组合（不必限制系数符号）</p>
+<p><span class="math display">\[
+f=c_1 1_{A_1}+c_2 1_{A_2}+\dots+c_n 1_{A_n}=\sum_{k=1}^{n}c_k 1_{A_k}
+\]</span></p>
+<p>为 <span class="math inline">\(I\)</span> 上的阶梯函数。</p>
+<p><strong>区间系统</strong>：设 <span class="math inline">\(\{J_h\mid h\in H\}\)</span> 的指标集 <span class="math inline">\(H\)</span> 为有限集或 <span class="math inline">\(\mathbb{N}\)</span>，若 <span class="math inline">\(J_h\)</span> 要么是 <span class="math inline">\(I\)</span> 的有界子区间，要么是单点集，且任意两个 <span class="math inline">\(J_k\)</span> 和 <span class="math inline">\(J_h\)</span>（<span class="math inline">\(k\ne h\)</span>）都不相交，则称 <span class="math inline">\(\{J_h\mid h\in H\}\)</span> 是一个<strong>区间系统</strong>。特别当 <span class="math inline">\(\bigcup_{h\in H}J_h=I\)</span> 时，称 <span class="math inline">\(\{J_h\mid h\in H\}\)</span> 是 <span class="math inline">\(I\)</span> 的一个<strong>区间分解系统</strong>；当 <span class="math inline">\(H\)</span> 为有限集或可列集时，分别称为<strong>区间有限分解系统</strong>和<strong>区间可列分解系统</strong>。<span class="math inline">\(|J_h|\)</span> 表示 <span class="math inline">\(J_h\)</span> 的长度（<span class="math inline">\(J_h\)</span> 为单点集时长度为 <span class="math inline">\(0\)</span>），总长度为 <span class="math inline">\(\sum_{h\in H}|J_h|\)</span>。</p>
+<p><strong>命题</strong>：<span class="math inline">\(w:I\to\mathbb{R}^1\)</span> 是阶梯函数，当且仅当存在一个区间系统 <span class="math inline">\(\{J_1,\dots,J_m\}\)</span> 使得 <span class="math inline">\(w=\sum_{k=1}^{m}a_k 1_{J_k}\)</span>。</p>
+<section id="阶梯函数类关于以下运算封闭" class="level3">
+<h3 data-anchor-id="阶梯函数类关于以下运算封闭">4.1 阶梯函数类关于以下运算封闭</h3>
+<ol type="1">
+<li><strong>绝对值</strong>：if <span class="math inline">\(w\in\mathcal{T}\)</span>，then <span class="math inline">\(|w|\in\mathcal{T}\)</span>。</li>
+<li><strong>线性运算封闭</strong>：<span class="math inline">\(u,w\in\mathcal{T}\)</span>，<span class="math inline">\(\alpha,\beta\in\mathbb{R}\Rightarrow \alpha u+\beta w\in\mathcal{T}\)</span>。</li>
+<li><strong>格运算封闭</strong>：<span class="math inline">\(u,w\in\mathcal{T}\)</span>，<span class="math inline">\(u\vee w\in\mathcal{T}\)</span>，<span class="math inline">\(u\wedge w\in\mathcal{T}\)</span>。特别地，<span class="math inline">\(u^+=u\vee 0\in\mathcal{T}\)</span>，<span class="math inline">\(u^-=u\wedge 0\in\mathcal{T}\)</span>（注：此处 <span class="math inline">\(u^-\)</span> 取负部约定）。</li>
+<li><strong>乘除运算封闭</strong>：<span class="math inline">\(u,w\in\mathcal{T}\)</span>，<span class="math inline">\(u\cdot w\in\mathcal{T}\)</span>；当 <span class="math inline">\(w\ne 0\)</span> 时，<span class="math inline">\(u/w\in\mathcal{T}\)</span>。</li>
+</ol>
+</section>
+<section id="阶梯函数可用连续函数逼近cab" class="level3">
+<h3 data-anchor-id="阶梯函数可用连续函数逼近cab">4.2 阶梯函数可用连续函数逼近（<span class="math inline">\(C[a,b]\)</span>）</h3>
+<p>设 <span class="math inline">\(w\)</span> 为 <span class="math inline">\([a,b]\)</span> 上的阶梯函数。<span class="math inline">\(\forall\,\varepsilon&gt;0\)</span>，<span class="math inline">\(\exists\,g\in C[a,b]\)</span>，<span class="math inline">\(E\subset[a,b]\)</span>，使得 <span class="math inline">\(E\)</span> 为某个区间有限分解系统的并集，<span class="math inline">\(\{x\in[a,b]\mid w(x)\ne g(x)\}\subset E\)</span>，且 <span class="math inline">\(E\)</span> 的总长度 <span class="math inline">\(|E|&lt;\varepsilon\)</span>。</p>
+<p>（即：把阶梯函数的间断点附近总长 <span class="math inline">\(&lt;\varepsilon\)</span> 的小区间挖掉，在其上用直线段连续连接，即得连续逼近 <span class="math inline">\(g\)</span>。）</p>
+</section>
+</section>
+<section id="五零集" class="level2">
+<h2 data-anchor-id="五零集">五、零集</h2>
+<p><strong>定义 1</strong>：设 <span class="math inline">\(A\subset\mathbb{R}^1\)</span>，如果对任意给定正数 <span class="math inline">\(\varepsilon\)</span>，总存在至多可列个开区间组成的集族 <span class="math inline">\(\{J_h\mid h\in H\}\)</span> 覆盖 <span class="math inline">\(A\)</span>，满足</p>
+<p><span class="math display">\[
+\sum_{h\in H}|J_h|&lt;\varepsilon,
+\]</span></p>
+<p>则称 <span class="math inline">\(A\)</span> 是一个<strong>零集</strong>。</p>
+<blockquote class="blockquote">
+<p><span class="math inline">\(\mathbb{R}^1\)</span> 上开集性质 <span class="math inline">\(\Rightarrow\)</span> 判定 <span class="math inline">\(E\)</span> 是零集时，开集 <span class="math inline">\(U\)</span> 可换成子空间 <span class="math inline">\([a,b]\)</span> 的相对开集 <span class="math inline">\(U\cap[a,b]\)</span>。</p>
+</blockquote>
+<p><strong>有限集和可列集都是零集。</strong></p>
+<blockquote class="blockquote">
+<p>为什么？可列集 <span class="math inline">\((a_1,a_2,\dots,a_n,\dots)\)</span>，取 <span class="math display">\[
+Z=\big(a_1-\tfrac{\varepsilon}{2^{2}},a_1+\tfrac{\varepsilon}{2^{2}}\big)\cup\big(a_2-\tfrac{\varepsilon}{2^{3}},a_2+\tfrac{\varepsilon}{2^{3}}\big)\cup\dots\cup\big(a_n-\tfrac{\varepsilon}{2^{n+1}},a_n+\tfrac{\varepsilon}{2^{n+1}}\big)\cup\cdots
+\]</span> 长度 <span class="math inline">\(|Z|\le \frac{\varepsilon}{2}+\frac{\varepsilon}{2^2}+\dots+\frac{\varepsilon}{2^n}+\dots=\varepsilon\)</span>。注意此构造方法。</p>
+</blockquote>
+</section>
+<section id="六阶梯函数单调列的基本引理" class="level2">
+<h2 data-anchor-id="六阶梯函数单调列的基本引理">六、阶梯函数单调列的基本引理</h2>
+<p><strong>预备定理</strong>：设 <span class="math inline">\(F\)</span> 是闭集，<span class="math inline">\(F\subset[a,b]\)</span>，如果开集 <span class="math inline">\(U:=(a,b)\setminus F\)</span> 的构成区间总长度为 <span class="math inline">\((b-a)\)</span>，则 <span class="math inline">\(F\)</span> 是零集。</p>
+<p><em>证明</em>：使用开集构造定理，<span class="math inline">\(U\)</span> 的构成区间全体 <span class="math inline">\(\{I_k\mid k\in K\}\)</span>。若 <span class="math inline">\(K=\mathbb{N}\)</span>，<span class="math inline">\(\exists\,m\in\mathbb{N}\)</span>，<span class="math inline">\(\sum_{k=m+1}^{\infty}|I_k|&lt;\varepsilon\)</span>，而 <span class="math inline">\(\sum_{k=1}^{m}|I_k|&gt;(b-a)-\varepsilon\)</span>。</p>
+<p>去掉 <span class="math inline">\(m\)</span> 个构成区间后，剩下的是闭区间或单点集组成的区间系统 <span class="math inline">\(\{J_1,J_2,\dots,J_{m+1}\}\)</span>，总长度 <span class="math inline">\(\sum_{k=1}^{m+1}|J_k|&lt;\varepsilon\)</span>，且</p>
+<p><span class="math display">\[
+\bigcup_{i=1}^{m+1}J_i=[a,b]\setminus\bigcup_{k=1}^{m}I_k\supset[a,b]\setminus U=F.
+\]</span></p>
+<p>故 <span class="math inline">\(F\)</span> 被总长 <span class="math inline">\(&lt;\varepsilon\)</span> 的有限区间系统覆盖，<span class="math inline">\(F\)</span> 是零集。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>基本引理 ①</strong>：设 <span class="math inline">\(\{w_n\}\)</span> 是单调减的阶梯函数列，若 <span class="math inline">\(n\to\infty\)</span> 时 <span class="math inline">\(w_n\xrightarrow{\text{a.e.}}0\)</span>，则 <span class="math inline">\(\int_I w_n\,dx\to 0\)</span>。</p>
+<p><em>证明</em>：记 <span class="math inline">\(E\)</span> 为 <span class="math inline">\(n\to+\infty\)</span> 时 <span class="math inline">\(\{w_n\}\)</span> 不收敛点和不连续点的全体的并，为零集。</p>
+<ol type="1">
+<li><span class="math inline">\(\exists\,\{I_k\mid k\in K\}\)</span>（<span class="math inline">\(K\)</span> 为有限集或 <span class="math inline">\(\mathbb{N}\)</span>）覆盖 <span class="math inline">\(E\)</span> 且 <span class="math inline">\(\sum_{k\in K}|I_k|&lt;\varepsilon\)</span>。（<span class="math inline">\(I_k\)</span> 两两不交）</li>
+<li><span class="math inline">\(\forall x\in[a,b]\setminus E\)</span>，<span class="math inline">\(w_n(x)\downarrow 0\)</span>，故存在 <span class="math inline">\(n_x\in\mathbb{N}\)</span> 使 <span class="math inline">\(w_{n_x}(x)&lt;\varepsilon\)</span>；由阶梯函数的局部常值性，存在含 <span class="math inline">\(x\)</span> 的区间 <span class="math inline">\(J_x\)</span> 使在其上 <span class="math inline">\(w_{n_x}&lt;\varepsilon\)</span>。<span class="math inline">\(\{J_x\mid x\in E^c\}\cup\{I_k\mid k\in K\}\)</span> 为 <span class="math inline">\([a,b]\)</span> 的开覆盖。</li>
+<li>由 Borel 有限覆盖定理，存在有限子覆盖 <span class="math inline">\(\{I_1,\dots,I_m,\,J_{x_1},\dots,J_{x_s}\}\)</span>。记 <span class="math inline">\(A:=\bigcup_{k=1}^{m}([a,b]\cap I_k)\)</span>，<span class="math inline">\(B:=[a,b]\setminus A\)</span>，令 <span class="math inline">\(n_0=\max\{n_{x_1},n_{x_2},\dots,n_{x_s}\}\)</span>。</li>
+</ol>
+<p>控制好的部分（<span class="math inline">\(n&gt;n_0\)</span> 时）：</p>
+<p><span class="math display">\[
+\int_I w_n\,dx=\int_A w_n\,dx+\int_B w_n\,dx\le M\sum_{k=1}^{m}|I_k|+\varepsilon|B|\le M\varepsilon+(b-a)\varepsilon,
+\]</span></p>
+<p>其中 <span class="math inline">\(M\)</span> 为 <span class="math inline">\(w_1\)</span> 的上界。由 <span class="math inline">\(\varepsilon\)</span> 任意，<span class="math inline">\(\int_I w_n dx\to0\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>逆命题</strong>：<span class="math inline">\(\{w_n\}\xrightarrow{\text{a.e.}}0\Leftarrow\left\{\int_I w_n dx\right\}\to 0\)</span>（<span class="math inline">\(\{w_n\}\)</span> 单调减且非负时成立）。</p>
+<p><em>反证</em>：若 <span class="math inline">\(\{w_n\}\)</span> 不 a.e. 收敛到 <span class="math inline">\(0\)</span>，比如在正测集上收敛到 <span class="math inline">\(a&gt;0\)</span>，则 <span class="math inline">\(\{w_n-a\}\)</span> 也不收敛到 <span class="math inline">\(0\)</span>，而</p>
+<p><span class="math display">\[
+\left\{\int_I (w_n-a)\,dx\right\}\to -a|I|\ \Rightarrow\ \int_I w_n dx-a|I|\to -a|I|\ne 0\ (n\to+\infty),
+\]</span></p>
+<p>即 <span class="math inline">\(\int_I w_n dx=a|I|\ne 0\)</span>，矛盾。得证。（严格地：<span class="math inline">\(w_n\downarrow\)</span>，极限 <span class="math inline">\(w\)</span> 存在；若 <span class="math inline">\(w\ge a&gt;0\)</span> 于某正测集 <span class="math inline">\(E_0\)</span>，则 <span class="math inline">\(\int_I w_n dx\ge \int_I w\,dx\ge a\,|E_0|&gt;0\)</span>，与 <span class="math inline">\(\int_I w_n dx\to0\)</span> 矛盾。）</p>
+<p><strong>基本引理 ②</strong>：设 <span class="math inline">\(\{w_n\}\)</span> 为单调增的阶梯函数列，<span class="math inline">\(\left\{\int_I w_n dx\right\}\)</span> 有上界 <span class="math inline">\(M\)</span>，则 <span class="math inline">\(\{w_n\}\)</span> 几乎处处存在有限的极限。</p>
+<p><em>证明</em>：</p>
+<p>① 假定 <span class="math inline">\(w_n\ge 0\)</span>，<span class="math inline">\(n\in\mathbb{N}\)</span>，<span class="math inline">\(\exists M\)</span>，<span class="math inline">\(0\le\int_I w_n dx\le M\)</span>。要证 <span class="math inline">\(E:=\{x\mid \lim_{n} w_n(x)=+\infty\}\)</span> 为零集。</p>
+<p><span class="math inline">\(\forall\varepsilon&gt;0\)</span>，令 <span class="math inline">\(E_n:=\{x\mid w_n(x)&gt;\frac{M}{\varepsilon}\}\)</span>，<span class="math inline">\(F:=\bigcup_{n=1}^{\infty}E_n\supset E\)</span>，<span class="math inline">\(E_n\subset E_{n+1}\)</span>。</p>
+<p>令 <span class="math inline">\(F_1:=E_1\)</span>，<span class="math inline">\(F_n:=E_n\setminus E_{n-1}\)</span>，<span class="math inline">\(\{F_n\}_{n\in\mathbb{N}'}\)</span> 中任意两个成员不相交，由 <span class="math inline">\(E_n=\bigcup_{k=1}^{n}F_k\)</span>，<span class="math inline">\(F=\bigcup_{n=1}^{\infty}F_n\)</span>，得 <span class="math inline">\(|E_n|=\sum_{k=1}^{n}|F_k|\)</span>，<span class="math inline">\(|F|=\sum_{k=1}^{\infty}|F_k|\)</span>。</p>
+<p>在 <span class="math inline">\(E_n\)</span> 上 <span class="math inline">\(w_n\ge\frac{M}{\varepsilon}\)</span>，故</p>
+<p><span class="math display">\[
+\Big(\frac{M}{\varepsilon}\Big)|E_n|\le\int_{E_n}w_n\,dx\le\int_I w_n\,dx\le M\ \Rightarrow\ |E_n|\le\varepsilon.
+\]</span></p>
+<p>进而 <span class="math inline">\(|F|=\sum_{k=1}^{\infty}|F_k|\le\varepsilon\)</span>（由 <span class="math inline">\(|E_n|\le\varepsilon\)</span> 令 <span class="math inline">\(n\to\infty\)</span>）。<span class="math inline">\(E\subset F\)</span>，故 <span class="math inline">\(E\)</span> 是零集。</p>
+<blockquote class="blockquote">
+<p>思考：为什么要”绕一圈”？<span class="math inline">\(F\)</span> 的两两不交分解是一个区间系统，能覆盖 <span class="math inline">\(E\)</span>，用方法 2 证明 <span class="math inline">\(E\)</span> 为零集。</p>
+</blockquote>
+</section>
+<section id="七l-可积的基本函数bl-类" class="level2">
+<h2 data-anchor-id="七l-可积的基本函数bl-类">七、L-可积的基本函数（BL 类）</h2>
+<section id="定义" class="level3">
+<h3 data-anchor-id="定义">7.1 定义</h3>
+<p><strong>定义 1</strong>：设 <span class="math inline">\(s\)</span> 为 <span class="math inline">\(I\)</span> 上的函数，如果存在单调增的阶梯函数列 <span class="math inline">\(\{w_n\}\)</span>（<span class="math inline">\(\{w_n\}\subset\mathcal{T}[a,b]\)</span>），使得</p>
+<ol type="1">
+<li><span class="math inline">\(\lim_n w_n=s\)</span> a.e.（这里主要讨论有界区间 <span class="math inline">\([a,b]\)</span>）；</li>
+<li><span class="math inline">\(\left\{\int_a^b w_n dx\right\}\)</span> 的极限 <span class="math inline">\(\beta\)</span> 为有限值，</li>
+</ol>
+<p>则称 <span class="math inline">\(s\)</span> 是 <span class="math inline">\([a,b]\)</span> 上 <strong>L-可积的基本函数</strong> 或 <strong>BT 类函数</strong>，记作 <span class="math inline">\(s\in BT[a,b]\)</span>（或 <span class="math inline">\(s\in BT\)</span>），并把极限 <span class="math inline">\(\beta\)</span> 称为 <span class="math inline">\(s\)</span> 在 <span class="math inline">\([a,b]\)</span> 上的 L-积分，记作</p>
+<p><span class="math display">\[
+(L)\text{-}\!\int_a^b s(x)\,dx=\lim_{n\to\infty}(L)\text{-}\!\int_a^b w_n(x)\,dx=\beta.
+\]</span></p>
+<p>一个自然的想法是：确定 <span class="math inline">\(s\in BT\)</span> 的阶梯函数列通常不唯一，因此我们需要验证 <span class="math inline">\(s\)</span> 的积分值（包括可积性）不因逼近阶梯函数列不同而改变。</p>
+</section>
+<section id="积分值的唯一性关键命题" class="level3">
+<h3 data-anchor-id="积分值的唯一性关键命题">7.2 积分值的唯一性（关键命题）</h3>
+<p><strong>命题</strong>：设 <span class="math inline">\(\{w_n\}\)</span>、<span class="math inline">\(\{u_n\}\)</span> 都单调增（属于 <span class="math inline">\(\mathcal{T}\)</span>），<span class="math inline">\(\lim_n w_n=w\)</span> a.e.，<span class="math inline">\(\lim_n u_n=u\)</span> a.e.，并且 <span class="math inline">\(w\le u\)</span> a.e.，则</p>
+<p><span class="math display">\[
+\alpha:=\lim_{n\to\infty}\int_a^b w_n\,dx\le\lim_{n\to\infty}\int_a^b u_n\,dx=:\beta.
+\]</span></p>
+<p><em>证明</em>：</p>
+<p>1° 若 <span class="math inline">\(\beta=+\infty\)</span>，结论显然。</p>
+<p>2° 若 <span class="math inline">\(\beta&lt;+\infty\)</span>：固定 <span class="math inline">\(\{u_n\}\)</span> 中任意一个 <span class="math inline">\(u_m\)</span>，则 <span class="math inline">\(\{w_n-u_m\}_{n}\)</span> 满足 <span class="math inline">\(w_n-u_m\to w-u_m\le 0\)</span> a.e.（<span class="math inline">\(n\to+\infty\)</span>），即 <span class="math inline">\(\{(w_n-u_m)^+\}\)</span> a.e. 收敛到 <span class="math inline">\(0\)</span> 且单调减，由基本引理 ①：</p>
+<p><span class="math display">\[
+\int_a^b w_n dx-\int_a^b u_m dx=\int_a^b (w_n-u_m)\,dx\le\int_a^b (w_n-u_m)^+ dx\to 0\quad(n\to+\infty),
+\]</span></p>
+<p>故 <span class="math inline">\(\alpha-\int_a^b u_m dx\le 0\)</span>，即 <span class="math inline">\(\int_a^b u_m dx\ge\alpha-\text{(任意小)}\)</span>。再令 <span class="math inline">\(m\to+\infty\)</span>，得 <span class="math inline">\(\alpha\le\beta\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>推论（单调性）</strong>：<span class="math inline">\(g,s\in BL[a,b]\)</span>，若 <span class="math inline">\(g\le s\)</span>（a.e.），则 <span class="math inline">\(\int_a^b g\,dx\le\int_a^b s\,dx\)</span>。</p>
+<p><strong>命题 A</strong>：设 <span class="math inline">\(s\in BL[a,b]\)</span>，<span class="math inline">\(g\)</span> 是 <span class="math inline">\([a,b]\)</span> 上 a.e. 有定义的函数且 <span class="math inline">\(g=s\)</span> a.e.，则 <span class="math inline">\(g\in BL[a,b]\)</span>，且 <span class="math inline">\(\int_a^b g\,dx=\int_a^b s\,dx\)</span>。</p>
+<p><em>证明</em>：<span class="math inline">\(\lim_n w_n=s\)</span> a.e.，<span class="math inline">\(s=g\)</span> a.e. <span class="math inline">\(\Rightarrow\lim_n w_n=g\)</span> a.e.，同一阶梯列给出同一积分值。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>重要结论</strong>：<span class="math inline">\(f\)</span> 为 <span class="math inline">\([a,b]\)</span> 上 R 可积函数，则 <span class="math inline">\(f\in BL[a,b]\)</span>，且 <span class="math inline">\((L)\text{-}\int_a^b f\,dx=(R)\text{-}\int_a^b f\,dx\)</span>。</p>
+<p>再结合<strong>命题 A</strong>：几乎处处等于（R-）可积函数的 <span class="math inline">\(f\)</span> 是 L-可积的。可由此分析 Dirichlet 函数和 Cantor 三分集 <span class="math inline">\(P\)</span> 的特征函数 <span class="math inline">\(1_P\)</span>！！</p>
+</section>
+<section id="bl-类函数的运算" class="level3">
+<h3 data-anchor-id="bl-类函数的运算">7.3 BL 类函数的运算</h3>
+<ol type="1">
+<li><p><strong>“半”线性运算封闭</strong>：<span class="math inline">\(g,s\in BL\)</span>，<span class="math inline">\((g+s)\in BL\)</span>，<span class="math inline">\(\forall s\in BL\)</span>，<span class="math inline">\(\alpha\in[0,+\infty)\)</span>，<span class="math inline">\(\alpha s\in BL\)</span>。（对负系数不行！）</p>
+<p><strong>例</strong>：<span class="math inline">\(f(x)=\begin{cases}x^{-a}, &amp; 0&lt;x\le 1\\ 0, &amp; x=0\end{cases}\)</span>（<span class="math inline">\(a&gt;0\)</span>），<span class="math inline">\(f\in BL\)</span>，但 <span class="math inline">\(-f\notin BL\)</span>（<span class="math inline">\(-\infty\)</span> 方向无界，不存在阶梯函数列从下逼近 <span class="math inline">\(-f\)</span>）。</p></li>
+<li><p><strong>关于格运算封闭</strong>：<span class="math inline">\(g,s\in BL\)</span>，<span class="math inline">\(g\wedge s\in BL\)</span>，<span class="math inline">\(g\vee s\in BL\)</span>。</p></li>
+<li><p><strong>单调增序列的极限（有条件地封闭）</strong>：<span class="math inline">\(\{g_n\}\subset BL[a,b]\)</span>，<span class="math inline">\(g_n\uparrow g\)</span> a.e.（<span class="math inline">\(n\to\infty\)</span>），且 <span class="math inline">\(\left\{\int_a^b g_n dx\right\}\)</span> 有上界，则 <span class="math inline">\(g\in BL[a,b]\)</span>。</p></li>
+</ol>
+</section>
+</section>
+<section id="八可测函数与可积函数l-类" class="level2">
+<h2 data-anchor-id="八可测函数与可积函数l-类">八、可测函数与可积函数（L 类）</h2>
+<p><strong>定义</strong>：<span class="math inline">\(f\)</span> 为 <span class="math inline">\([a,b]\)</span> 上实值函数，若存在 <span class="math inline">\(s,t\in BL[a,b]\)</span> 使得 <span class="math inline">\(f=s-t\)</span>，则称 <span class="math inline">\(f\)</span> 为 <strong>L 类函数、可积函数或 L-可积函数</strong>，记作 <span class="math inline">\(f\in L[a,b]\)</span>（或 <span class="math inline">\(f\in L\)</span>）。把 <span class="math inline">\(L^+:=L^+[a,b]:=\{f\ge 0\mid f\in L\}\)</span> 的元素称为<strong>非负可积函数</strong>。</p>
+<p>（注：目前 BL 类函数之差未必是 BL 类函数——BL 类只是一个凸锥，故需引入 <span class="math inline">\(L\)</span> 类。）</p>
+<p><span class="math display">\[
+BL^+\subset L^+\subset L
+\]</span></p>
+<p><strong><span class="math inline">\(L[a,b]\)</span> 类函数关于如下运算封闭</strong>：</p>
+<ol type="1">
+<li><p><span class="math inline">\(\alpha f+\beta g\in L\)</span>（if <span class="math inline">\(f,g\in L=L[a,b]\)</span>，<span class="math inline">\(\alpha,\beta\in\mathbb{R}\)</span>）；</p></li>
+<li><p><span class="math inline">\(f\in L\Rightarrow |f|\in L\)</span>；</p></li>
+<li><p><span class="math inline">\(f,g\in L\)</span>，<span class="math inline">\(f\vee g\in L\)</span>，<span class="math inline">\(f\wedge g\in L\)</span>，<span class="math inline">\(f^+,f^-\in L\)</span>；其中</p>
+<p><span class="math display">\[
+f\vee g=\tfrac{1}{2}\big(f+g+|f-g|\big);
+\]</span></p></li>
+<li><p><strong>关于单调增序列的极限（有条件地）封闭</strong>：如果 <span class="math inline">\(\{g_n\}\subset L\)</span>，<span class="math inline">\(g_n\uparrow g\)</span> a.e.（<span class="math inline">\(n\to\infty\)</span>），且 <span class="math inline">\(\left\{\int_a^b g_n dx\right\}\)</span> 有上界，则 <span class="math inline">\(g\in L\)</span>。</p></li>
+</ol>
+<p><strong>定义（积分）</strong>：<span class="math inline">\(f\in L[a,b]\)</span>，<span class="math inline">\(f=s-t\)</span>，其中 <span class="math inline">\(s,t\in BL[a,b]\)</span>，定义</p>
+<p><span class="math display">\[
+(L)\text{-}\!\int_a^b f(x)\,dx:=(L)\text{-}\!\int_a^b s(x)\,dx-(L)\text{-}\!\int_a^b t(x)\,dx.
+\]</span></p>
+<p><strong>引理</strong>：若 <span class="math inline">\(f\in L^+[a,b]\)</span>，<span class="math inline">\(\forall\,\varepsilon&gt;0\)</span>，<span class="math inline">\(\exists\ s,t\in BL^+[a,b]\)</span> 使得 <span class="math inline">\(f=s-t\)</span> 且 <span class="math inline">\(0\le\int_a^b t\,dx&lt;\varepsilon\)</span>。</p>
+<p><em>证明</em>：由 <span class="math inline">\(f\in L^+[a,b]\)</span>，<span class="math inline">\(f=s'-t'\ge 0\)</span>，阶梯函数列 <span class="math inline">\(\{u_k\}\uparrow s'\)</span>，<span class="math inline">\(\{w_n\}\uparrow t'\)</span>（a.e.）。取充分大的 <span class="math inline">\(m\)</span>，令 <span class="math inline">\(t:=t'-w_m\)</span>，<span class="math inline">\(s:=s'-w_m\)</span> 即可——此时 <span class="math inline">\(t,s\in BL^+[a,b]\)</span>，且 <span class="math inline">\(\int t\,dx=\int(t'-w_m)dx&lt;\varepsilon\)</span>（因 <span class="math inline">\(\int w_m\to\int t'\)</span>）。<span class="math inline">\(\blacksquare\)</span></p>
+</section>
+<section id="九l-积分的三大极限定理" class="level2">
+<h2 data-anchor-id="九l-积分的三大极限定理">九、L 积分的三大极限定理</h2>
+<section id="levi-定理" class="level3">
+<h3 data-anchor-id="levi-定理">9.1 Levi 定理</h3>
+<p><strong>定理（Levi 定理的序列形式 I）</strong>：</p>
+<p>① <span class="math inline">\(f\)</span> 为 <span class="math inline">\([a,b]\)</span> 上的实值函数，存在单调增的 <span class="math inline">\(L[a,b]\)</span> 类函数列 <span class="math inline">\(\{f_n\}\)</span>，<span class="math inline">\(f_n\xrightarrow{\text{a.e.}}f\)</span>；</p>
+<p>② <span class="math inline">\(f\in L[a,b]\)</span> 当且仅当 <span class="math inline">\(\left\{\int_a^b f_n dx\right\}\)</span> 有上界。</p>
+<p>并且只要 ①② 中有一个成立（两者皆立时），就有</p>
+<p><span class="math display">\[
+\lim_n\int_a^b f_n\,dx=\int_a^b f\,dx.
+\]</span></p>
+<p><strong>定理（Levi 引理）</strong>：<span class="math inline">\(\{s_n\}\subset BL[a,b]\)</span>，<span class="math inline">\(s_n\uparrow s\)</span> a.e.，那么 <span class="math inline">\(s\in BL\iff\left\{\int_a^b s_n dx\right\}\)</span> 有上界；并且 <span class="math inline">\(s\in BL\Rightarrow\lim_{n\to\infty}\int_a^b s_n dx=\int_a^b s\,dx\)</span>。</p>
+<p><strong>定理 2.4.8（Levi 定理的级数形式）</strong>：设 <span class="math inline">\(\{g_n\}\)</span> 为 <span class="math inline">\(L^+[a,b]\)</span> 的一个函数列，<span class="math inline">\(h:=\sum_{k=1}^{\infty}g_k\in L^+[a,b]\iff\int_a^b\big(\sum_{k=1}^{\infty}g_k\big)dx\)</span> 有上界（即 <span class="math inline">\(\sum_{k=1}^{\infty}\int_a^b g_k dx&lt;+\infty\)</span>）。并且当”<span class="math inline">\(\sum_k \int_a^b g_k dx\)</span> 有上界”与”<span class="math inline">\(h\in L^+[a,b]\)</span>“有一个成立，函数项级数可以逐项求积分：</p>
+<p><span class="math display">\[
+\int_a^b\Big(\sum_{k=1}^{\infty}g_k\Big)dx=\sum_{k=1}^{\infty}\int_a^b g_k\,dx.
+\]</span></p>
+<p><em>证明</em>：必要性显然。下证充分性，即 <span class="math inline">\(\int_a^b\sum_{k=1}^{n}g_k dx\)</span> 有上界 <span class="math inline">\(\Rightarrow\sum_{k=1}^{\infty}g_k\in L^+[a,b]\)</span>。</p>
+<p>把每个 <span class="math inline">\(g_k\)</span> 写成 <span class="math inline">\(g_k=s_k-t_k\)</span>（<span class="math inline">\(s_k,t_k\in BL^+\)</span>，且由上述引理可取 <span class="math inline">\(\int_a^b t_k\le 2^{-k}\)</span>，<span class="math inline">\(k\in\mathbb{N}\)</span>）。则 <span class="math inline">\(\sum_k\int_a^b t_k dx\le 1\)</span>。于是</p>
+<p><span class="math display">\[
+\int_a^b\Big(\sum_{k=1}^{n}s_k\Big)dx=\int_a^b\sum_{k=1}^{n}g_k\,dx+\int_a^b\sum_{k=1}^{n}t_k\,dx\le M+1,
+\]</span></p>
+<p>即部分和 <span class="math inline">\(\sum s_k\)</span> 的积分有界。由 Levi 引理（BL 类），<span class="math inline">\(\sum s_k,\sum t_k\in BL\)</span>，故</p>
+<p><span class="math display">\[
+\int\sum g_k\,dx=\int\sum s_k\,dx-\int\sum t_k\,dx=\sum\int s_k\,dx-\sum\int t_k\,dx=\sum\int(s_k-t_k)\,dx=\sum\int g_k\,dx,
+\]</span></p>
+<p>才能交换 <span class="math inline">\(\sum\)</span> 与 <span class="math inline">\(\int\)</span> 的位置关系！</p>
+<p><strong>等价表述</strong>：若 <span class="math inline">\(\{f_n\}\xrightarrow{\text{a.e.}}f\)</span>，<span class="math inline">\(\{f_n\}\)</span> 单调增且 <span class="math inline">\(\subset L[a,b]\)</span>，则 <span class="math inline">\(f\in L[a,b]\)</span> 当且仅当 <span class="math inline">\(\int_a^b f_n dx\)</span> 有上界，即 <span class="math inline">\(\lim_n\int_a^b f_n dx&lt;+\infty\)</span>。（取 <span class="math inline">\(g_k=s_k-t_k\ge 0\)</span>，<span class="math inline">\(\sum_k g_k\in L^+[a,b]\)</span>。）</p>
+<p><strong>推论（零积分性）</strong>：设 <span class="math inline">\(f\in L^+[a,b]\)</span>，则 <span class="math inline">\(f(x)=0\)</span> a.e. <span class="math inline">\(\iff\int_a^b f\,dx=0\)</span>。</p>
+<p><em>证明</em>：</p>
+<p><span class="math inline">\(\Rightarrow\)</span>：<span class="math inline">\(f(x)=s(x)-t(x)\)</span>，<span class="math inline">\(s,t\in BL[a,b]\)</span>，<span class="math inline">\(s=t\)</span> a.e. <span class="math inline">\(\Rightarrow\int_a^b s\,dx=\int_a^b t\,dx\)</span>，故 <span class="math display">\[
+\int_a^b(s-t)\,dx=\int_a^b s\,dx-\int_a^b t\,dx=0.
+\]</span></p>
+<p><span class="math inline">\(\Leftarrow\)</span>：<span class="math inline">\(\int_a^b f\,dx=\int_a^b(s-t)\,dx=\int_a^b s\,dx-\int_a^b t\,dx=0\)</span>，故 <span class="math inline">\(s=t\)</span> a.e.（充分性：<span class="math inline">\(s(x)\ge 0\)</span> a.e.，<span class="math inline">\(\sum_{k=1}^{\infty}\int_a^b \frac{s(x)}{n}\)</span>…严格地：由 <span class="math inline">\(\int_a^b s=\int_a^b t\)</span>，考虑级数 <span class="math inline">\(\sum_{n=1}^{\infty}\int_a^b s\,dx=n\int_a^b s\,dx\)</span>，若 <span class="math inline">\(\int_a^b s dx&gt;0\)</span> 则发散，与”逐项积分定理 + <span class="math inline">\(s\in BL\)</span>“矛盾，故 <span class="math inline">\(\int_a^b s\,dx=0\Rightarrow s(x)=0\)</span> a.e.），即 <span class="math inline">\(f=0\)</span> a.e.。</p>
+</section>
+<section id="fatou-定理" class="level3">
+<h3 data-anchor-id="fatou-定理">9.2 Fatou 定理</h3>
+<p><strong>定理 2.4.11（Fatou 引理）</strong>：设 <span class="math inline">\(\{f_n\}\subset L^+[a,b]\)</span>，<span class="math inline">\(n\in\mathbb{N}\)</span>，并且 <span class="math inline">\(\liminf_n\int_a^b f_n dx&lt;+\infty\)</span>，则 <span class="math inline">\(\liminf_n f_n\in L^+[a,b]\)</span>，且</p>
+<p><span class="math display">\[
+\int_a^b\Big(\liminf_n f_n\Big)dx\le\liminf_n\int_a^b f_n\,dx.
+\]</span></p>
+<p><em>分析</em>：<span class="math inline">\(\liminf_n f_n=\lim_n h_n\)</span>，<span class="math inline">\(h_n(x):=\inf\{f_k(x)\mid k\ge n\}\)</span> 单调增。令 <span class="math inline">\(g_n^m(x):=\min\{f_k(x)\mid n\le k\le m\}\)</span>，<span class="math inline">\(m\in\mathbb{N}\)</span>。</p>
+<p><em>证明</em>：<span class="math inline">\(h_n=\lim_{m\to\infty}g_n^m\)</span>，且 <span class="math inline">\(g_n^m\downarrow\)</span>（关于 <span class="math inline">\(m\)</span>），<span class="math inline">\(g_n^m\ge 0\)</span>，故 <span class="math inline">\(h_n\in L[a,b]\)</span>（由 <span class="math inline">\(g_n^m\)</span> 单调减有下界 <span class="math inline">\(0\)</span>，<span class="math inline">\(-g_n^m\uparrow -h_n\)</span> 用 Levi；同时 <span class="math inline">\(\{g_n^m\}\)</span> 单调减有下界 <span class="math inline">\(0\)</span>，积分有界）。由 <span class="math inline">\(h_n\le g_n^m\le f_n\)</span>，<span class="math inline">\(\int_a^b h_n dx\le\int_a^b f_n dx\)</span>。这很关键：</p>
+<p><span class="math display">\[
+\lim_n\int_a^b h_n dx\le\liminf_n\int_a^b f_n dx&lt;+\infty.
+\]</span></p>
+<p><span class="math inline">\(\{h_n\}\)</span> 单调增，积分有上界，由 Levi 定理（序列形式 II），<span class="math inline">\(\lim_n h_n=\liminf_n f_n\in L[a,b]\)</span>，且</p>
+<p><span class="math display">\[
+\int_a^b\lim_n h_n\,dx=\lim_n\int_a^b h_n\,dx\ \Rightarrow\ \int_a^b\Big(\liminf_n f_n\Big)dx\le\liminf_n\int_a^b f_n\,dx.\ \blacksquare
+\]</span></p>
+<p><strong>定理（Fatou 定理，有下界形式）</strong>：<span class="math inline">\(\{f_n\}\subset L[a,b]\)</span>，若存在 <span class="math inline">\(p\in L^+[a,b]\)</span> 使得 <span class="math inline">\(f_n\ge -p\)</span>，<span class="math inline">\(n\in\mathbb{N}\)</span>（有下界就好），并且 <span class="math inline">\(\liminf_n\int_a^b f_n dx&lt;+\infty\)</span>，则下限函数 <span class="math inline">\(\liminf_n f_n\in L[a,b]\)</span>，且</p>
+<p><span class="math display">\[
+\int_a^b\liminf_n f_n\,dx\le\liminf_n\int_a^b f_n\,dx.
+\]</span></p>
+<p>（对 <span class="math inline">\(\{f_n+p\}\subset L^+\)</span> 应用 Fatou 引理即可。）</p>
+<p><strong>定理（上限形式）</strong>：<span class="math inline">\(\{f_n\}\subset L[a,b]\)</span>，若存在 <span class="math inline">\(p\in L^+[a,b]\)</span> 使得 <span class="math inline">\(f_n\le p\)</span>，<span class="math inline">\(n\in\mathbb{N}\)</span>，并且 <span class="math inline">\(\limsup_n\int_a^b f_n dx&gt;-\infty\)</span>，则 <span class="math inline">\(\limsup_n f_n\in L[a,b]\)</span>，且</p>
+<p><span class="math display">\[
+\int_a^b\limsup_n f_n\,dx\ge\limsup_n\int_a^b f_n\,dx.
+\]</span></p>
+</section>
+<section id="lebesgue-控制收敛定理" class="level3">
+<h3 data-anchor-id="lebesgue-控制收敛定理">9.3 Lebesgue 控制收敛定理</h3>
+<p><strong>定理（Lebesgue 控制收敛定理）</strong>：<span class="math inline">\(\{f_n\}\subset L[a,b]\)</span>，<span class="math inline">\(f_n\to f\)</span> a.e.（<span class="math inline">\(n\to\infty\)</span>）。如果存在 <span class="math inline">\(F\in L^+[a,b]\)</span> 使得 <span class="math inline">\(|f_n|\le F\)</span> a.e.，<span class="math inline">\(n\in\mathbb{N}\)</span>（“控制”），则 <span class="math inline">\(f\in L[a,b]\)</span>，且</p>
+<p><span class="math display">\[
+\lim_n\int_a^b f_n\,dx=\int_a^b f\,dx.
+\]</span></p>
+<p>（人话：如果有 <span class="math inline">\(F\in L^+[a,b]\)</span> 将 <span class="math inline">\(|f_n|\)</span> 控制住了，则 <span class="math inline">\(f\in L[a,b]\)</span> 且 <span class="math inline">\(\lim_n\int_a^b f_n dx=\int_a^b\lim_n f_n dx\)</span>，即可交换极限与积分。）</p>
+<p><em>证明</em>：<span class="math inline">\(-F\le f_n\le F\)</span>。由 <span class="math inline">\(0\le\int_a^b f_n^+ dx\le\int_a^b F dx&lt;+\infty\)</span>（可积性），<span class="math inline">\(\liminf_n\int_a^b f_n^+ dx\le\int_a^b F dx&lt;+\infty\)</span>，<span class="math inline">\(\limsup_n\int_a^b f_n^+ dx&gt;-\infty\)</span>。对 <span class="math inline">\(f_n^+\)</span> 同时用 Fatou 上、下限定理：</p>
+<p><span class="math display">\[
+\limsup_n\int_a^b f_n^+ dx\le\int_a^b\limsup_n f_n^+ dx=\int_a^b f^+ dx=\int_a^b\liminf_n f_n^+ dx\le\liminf_n\int_a^b f_n^+ dx.
+\]</span></p>
+<p>比较两端（<span class="math inline">\(\liminf\le\limsup\)</span>），故 <span class="math inline">\(\lim_n\int_a^b f_n^+ dx=\int_a^b f^+ dx\)</span>（存在极限）。</p>
+<p>对 <span class="math inline">\(f^-\)</span> 同理：<span class="math inline">\(\lim_n\int_a^b f_n^- dx=\int_a^b f^- dx\)</span>。于是</p>
+<p><span class="math display">\[
+\lim_n\int_a^b f_n dx=\lim_n\Big(\int_a^b f_n^+ dx-\int_a^b f_n^- dx\Big)=\int_a^b f^+dx-\int_a^b f^-dx=\int_a^b(f^+-f^-)\,dx=\int_a^b f\,dx.\ \blacksquare
+\]</span></p>
+<blockquote class="blockquote">
+<p>证明的关键之处在于：<span class="math inline">\(\lim_n\int_a^b f_n dx=\lim_n\big(\int_a^b f_n^+dx-\int_a^b f_n^-dx\big)=\lim\int f_n^+dx-\lim\int f_n^-dx\)</span>——首先要存在，不能为 <span class="math inline">\(\infty-\infty\)</span>。也即要 <span class="math inline">\(\limsup\int f_n^+dx\le\liminf\int f_n^+ dx\)</span>（把 <span class="math inline">\(f^+\)</span>、<span class="math inline">\(f^-\)</span> 控制住），其次要 <span class="math inline">\(\lim\int f_n^+dx=\int f^+dx\)</span>（用 Fatou 双向夹逼）： <span class="math display">\[
+\int_a^b f^+dx=\int_a^b\limsup_n f_n^+dx\ge\limsup_n\int_a^b f_n^+dx\ge\liminf_n\int_a^b f_n^+dx\ge\int_a^b\liminf_n f_n^+dx=\int_a^b f^+dx.
+\]</span></p>
+</blockquote>
+<p><strong>定理（Lebesgue 控制收敛定理的级数形式）</strong>：<span class="math inline">\(\{g_k\}\subset L[a,b]\)</span>，<span class="math inline">\(\sum_{k=1}^{\infty}g_k=f\)</span> a.e.，<span class="math inline">\(\exists\,F\in L[a,b]\)</span> 使 <span class="math inline">\(\big|\sum_{k=1}^{n}g_k\big|\le F\)</span> a.e.，<span class="math inline">\(n\in\mathbb{N}\)</span>，则 <span class="math inline">\(f\in L[a,b]\)</span>，且</p>
+<p><span class="math display">\[
+\sum_{k=1}^{\infty}\int_a^b g_k\,dx=\int_a^b f\,dx=\int_a^b\sum_{k=1}^{\infty}g_k\,dx.
+\]</span></p>
+<p><strong>定理 2.4.16（Lebesgue 有界收敛定理）</strong>：if <span class="math inline">\(\{f_n\}\subset L[a,b]\)</span>，<span class="math inline">\(f_n\to f\)</span> a.e.（<span class="math inline">\(n\to\infty\)</span>），<span class="math inline">\(\exists\,M\ge 0\)</span> 使 <span class="math inline">\(|f_n|\le M\)</span> a.e.，<span class="math inline">\(n\in\mathbb{N}\)</span>，则 <span class="math inline">\(f\in L[a,b]\)</span>，且 <span class="math inline">\(\lim_n\int_a^b f_n dx=\int_a^b f\,dx\)</span>。</p>
+<p>（有界区间上常数函数 <span class="math inline">\(M\)</span> 可积，故这是控制收敛定理的直接推论。）</p>
+</section>
+<section id="一般可测函数与-l-可积函数的关系" class="level3">
+<h3 data-anchor-id="一般可测函数与-l-可积函数的关系">9.4 一般可测函数与 L-可积函数的关系</h3>
+<p><span class="math display">\[
+L\supsetneq BL\supsetneq \mathcal{T}
+\]</span></p>
+<p>如果存在阶梯函数列 <span class="math inline">\(\{w_n\}\subset\mathcal{T}[a,b]\)</span>，使得当 <span class="math inline">\(n\to\infty\)</span> 时 <span class="math inline">\(w_n\to f\)</span> a.e.，则称 <span class="math inline">\(f\)</span> 为 <strong>L-可测函数</strong>（可测函数，可测的），记作 <span class="math inline">\(f\in M[a,b]\)</span>。</p>
+<blockquote class="blockquote">
+<p>思考（怎么说明/举例）：<span class="math inline">\(L[a,b]\subset M[a,b]\)</span>。举出一个 <span class="math inline">\(M[a,b]\)</span> 中但不是 <span class="math inline">\(L[a,b]\)</span> 的函数？（例：<span class="math inline">\([0,1]\)</span> 上 <span class="math inline">\(f(x)=1/x\)</span> 在 <span class="math inline">\(0\)</span> 处补充定义后是可测函数——它是阶梯函数的 a.e. 极限，但 <span class="math inline">\(\int_0^1\frac{1}{x}dx=+\infty\)</span>，故 <span class="math inline">\(f\notin L[0,1]\)</span>。）</p>
+</blockquote>
+<p><strong>例（反例）</strong>：<span class="math inline">\(A\)</span> 为闭的疏朗集且不是零集（如”正测度 Cantor 集”），<span class="math inline">\(s:=-1_A\)</span>，<span class="math inline">\(s\in BT[0,1]\)</span>（<span class="math inline">\(s\)</span> 可用单调减阶梯列逼近？需验证），但 <span class="math inline">\(|s|=1_A\notin BL[0,1]\)</span>。</p>
+<blockquote class="blockquote">
+<p>疏朗集：闭且不包含任何区间。设 <span class="math inline">\(G_n\)</span> 为开集列，<span class="math inline">\(\bigcup G_n=A^c\)</span>（删去部分），<span class="math inline">\(\bigcap_{n=1}^{\infty}K_n=A\)</span>（保留部分，Cantor 集构造）。 <span class="math display">\[
+w=\begin{cases}-\frac{1}{n}, &amp; x\in G_n\\ -1, &amp; x\in K_n\end{cases}\qquad\text{或}\qquad w_n=\begin{cases}1, &amp; x\in K_n\\ -\frac{1}{n}, &amp; x\in G_n\end{cases}
+\]</span> 为什么不行？因为 <span class="math inline">\(w\le s\)</span>！随着 <span class="math inline">\(n\uparrow\)</span>，<span class="math inline">\(K_n\downarrow\)</span>，发现有些点上的值在 <span class="math inline">\(n\to\infty\)</span> 时 <span class="math inline">\(w_n=1\)</span>，矛盾！问题关键在于 <span class="math inline">\(A^c\)</span> 是稠密的。</p>
+</blockquote>
+</section>
+</section>
+<section id="十依测度收敛" class="level2">
+<h2 data-anchor-id="十依测度收敛">十、依测度收敛</h2>
+<p><strong>定义</strong>：若</p>
+<p><span class="math display">\[
+\lim_n mE\big[|f_n-f|\ge\sigma\big]=0\quad(\forall\sigma&gt;0),
+\]</span></p>
+<p>称 <span class="math inline">\(\{f_n\}\)</span> 在 <span class="math inline">\(E\)</span> 上<strong>依测度收敛</strong>到 <span class="math inline">\(f\)</span>，记 <span class="math inline">\(f_n\Rightarrow f\)</span>。</p>
+<section id="与几乎处处收敛的关系" class="level3">
+<h3 data-anchor-id="与几乎处处收敛的关系">10.1 与几乎处处收敛的关系</h3>
+<p><strong>命题</strong>：设 <span class="math inline">\(mE&lt;+\infty\)</span>，若 <span class="math inline">\(\{f_n\}\)</span> 在 <span class="math inline">\(E\)</span> 上 a.e. 收敛到 <span class="math inline">\(f\)</span>，则 <span class="math inline">\(\{f_n\}\)</span> 依测度收敛于 <span class="math inline">\(f\)</span>。</p>
+<p><em>证明（用 Egoroff 定理）</em>：<span class="math inline">\(\forall\varepsilon&gt;0\)</span>，<span class="math inline">\(\exists\)</span> 闭集 <span class="math inline">\(F_\varepsilon\subset E\)</span>，<span class="math inline">\(m(E\setminus F_\varepsilon)&lt;\varepsilon\)</span>，<span class="math inline">\(\{f_n\}\)</span> 在 <span class="math inline">\(F_\varepsilon\)</span> 上一致收敛于 <span class="math inline">\(f\)</span>。<span class="math inline">\(\forall\sigma&gt;0\)</span>，<span class="math inline">\(\exists K=K(\sigma,\varepsilon)\in\mathbb{N}\)</span>，当 <span class="math inline">\(n\ge K\)</span> 时 <span class="math inline">\(|f_n(x)-f(x)|&lt;\sigma\)</span>，<span class="math inline">\(x\in F_\varepsilon\)</span>。于是</p>
+<p><span class="math display">\[
+mE\big[|f_n-f|\ge\sigma\big]\le m(E\setminus F_\varepsilon)&lt;\varepsilon,
+\]</span></p>
+<p>即 <span class="math inline">\(f_n\Rightarrow f\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>反例（依测度收敛但不处处收敛）</strong>：<span class="math inline">\(E=[0,1)\)</span>，<span class="math inline">\(g_1^{(1)}=1_E\)</span>；将 <span class="math inline">\(E\)</span> 作 <span class="math inline">\(n\)</span> 等分，<span class="math inline">\(g_k^{(n)}=1_{E(n,k)}\)</span>，<span class="math inline">\(E(n,k)=\big[\frac{k-1}{n},\frac{k}{n}\big)\)</span>，<span class="math inline">\(n\ge 2\)</span>，<span class="math inline">\(k=1,2,\dots,n\)</span>。重排成序列：</p>
+<p><span class="math display">\[
+g_1^{(1)},\ g_1^{(2)},\ g_2^{(2)},\ g_1^{(3)},\ g_2^{(3)},\ g_3^{(3)},\ \dots\ \{g_k^{(n)}\}=\{f_i\}\Rightarrow 0\ (\text{依测度},\ i\to\infty).
+\]</span></p>
+<p>但 <span class="math inline">\(\{f_i(x_0)\}\)</span> 的子列：其中一个子列每一项为 <span class="math inline">\(0\)</span>，另一个子列每一项为 <span class="math inline">\(1\)</span>，故 <span class="math inline">\(\{f_i(x_0)\}\)</span> 处处不收敛。</p>
+</section>
+<section id="f.-riesz-定理" class="level3">
+<h3 data-anchor-id="f.-riesz-定理">10.2 F. Riesz 定理</h3>
+<p><strong>定理（F. Riesz）</strong>：<span class="math inline">\(\{f_n\}\)</span> 在 <span class="math inline">\(E\)</span> 上依测度收敛于 <span class="math inline">\(f\)</span>，则存在子列 <span class="math inline">\(\{f_{n_k}\}\xrightarrow{\text{a.e.}}f\)</span>。</p>
+<p><em>证明</em>：<span class="math inline">\(\exists\,n_k\in\mathbb{N}\)</span>，当 <span class="math inline">\(n\ge n_k\)</span> 时 <span class="math inline">\(mE\big[|f_n-f|\ge\frac{1}{k}\big]&lt;\frac{1}{2^k}\)</span>。令 <span class="math inline">\(E_k:=E\big[|f_{n_k}-f|\ge\frac{1}{k}\big]\)</span>，则 <span class="math inline">\(mE_k&lt;2^{-k}\)</span>。记 <span class="math inline">\(A:=\bigcap_{j=1}^{\infty}\bigcup_{k=j}^{\infty}E_k\)</span>，则</p>
+<p><span class="math display">\[
+mA\le m\Big(\bigcup_{k=j}^{\infty}E_k\Big)\le\sum_{k=j}^{\infty}mE_k\le\sum_{k=j}^{\infty}\frac{1}{2^k}=\frac{1}{2^{j-1}}\to 0\ \Rightarrow\ mA=0.
+\]</span></p>
+<p>而</p>
+<p><span class="math display">\[
+E\setminus A=E\setminus\bigcap_{j=1}^{\infty}\bigcup_{k=j}^{\infty}E_k=\bigcup_{j=1}^{\infty}\bigcap_{k=j}^{\infty}E\big[|f_{n_k}-f|&lt;\tfrac{1}{k}\big],
+\]</span></p>
+<p>即在 <span class="math inline">\(E\setminus A\)</span> 上，<span class="math inline">\(\exists j\)</span>，当 <span class="math inline">\(k\ge j\)</span> 时 <span class="math inline">\(|f_{n_k}-f|&lt;\frac{1}{k}\)</span>，故 <span class="math inline">\(f_{n_k}\to f\)</span> 在 <span class="math inline">\(E\setminus A\)</span> 上处处成立，即 a.e. 收敛。<span class="math inline">\(\blacksquare\)</span></p>
+</section>
+</section>
+<section id="十一测度的扩张与-carathéodory-条件" class="level2">
+<h2 data-anchor-id="十一测度的扩张与-carathéodory-条件">十一、测度的扩张与 Carathéodory 条件</h2>
+<p><strong>测度的延拓</strong>：给定环 <span class="math inline">\(R\)</span> 上的测度 <span class="math inline">\(\mu\)</span>，必可延拓到某个 <span class="math inline">\(\sigma\)</span>-环 <span class="math inline">\(R^*\supset S(R)\)</span>。</p>
+<section id="hr-与外测度" class="level3">
+<h3 data-anchor-id="hr-与外测度">11.1 <span class="math inline">\(H(R)\)</span> 与外测度</h3>
+<p><span class="math display">\[
+H(R):=\Big\{E\mid E\subset X,\ \exists\,E_i\in R\ (i=1,2,\dots)\ \text{使}\ E\subset\bigcup_{i=1}^{\infty}E_i\Big\}
+\]</span></p>
+<p>（<span class="math inline">\(X\)</span> 为任意集，<span class="math inline">\(R\)</span> 为有限个集全体组成的环——严格地，<span class="math inline">\(R\)</span> 为 <span class="math inline">\(X\)</span> 的某子集环）——则 <span class="math inline">\(H(R)\)</span> 为 <span class="math inline">\(X\)</span> 的”有限/可列覆盖”全体，是一个 <span class="math inline">\(\sigma\)</span>-环。</p>
+<p>设 <span class="math inline">\(\mu\)</span> 是环 <span class="math inline">\(R\)</span> 上的测度，作</p>
+<p><span class="math display">\[
+\mu^*(E):=\inf\Big\{\sum_{i=1}^{\infty}\mu(E_i)\ \Big|\ E_i\in R,\ E\subset\bigcup_{i=1}^{\infty}E_i\Big\},
+\]</span></p>
+<p>则 <span class="math inline">\(R\subset H(R)\)</span>，<span class="math inline">\(\mu^*\)</span> 为 <span class="math inline">\(H(R)\)</span> 上的<strong>外测度</strong>。</p>
+<p><strong>注意到</strong>：<span class="math inline">\(\mu^*(E)=\mu(E)\)</span> if <span class="math inline">\(E\in R\)</span>。</p>
+<p><em>验证</em>：由 <span class="math inline">\(E\subset\bigcup_i E_i\)</span> 的次可加性 <span class="math inline">\(\mu(E)\le\sum_{i=1}^{\infty}\mu(E_i)\)</span>，故 <span class="math inline">\(\mu(E)\le\mu^*(E)\)</span>；另一方面，取 <span class="math inline">\(E_1=E\)</span>，<span class="math inline">\(E_2=\dots=\varnothing\)</span>，则 <span class="math inline">\(\mu^*(E)\le\sum_{i=1}^{\infty}\mu(E_i)=\mu(E)\)</span>。则 <span class="math inline">\(\mu(E)=\mu^*(E)\)</span>，在 <span class="math inline">\(R\)</span> 上一样。</p>
+<p><strong>外测度 <span class="math inline">\(\mu^*\)</span> 的简单性质</strong>（注意：不是测度，不满足测度的可加性）：</p>
+<ol type="1">
+<li><span class="math inline">\(\mu^*(\varnothing)=0\)</span>；</li>
+<li><span class="math inline">\(\mu^*(E)\ge 0\)</span>；</li>
+<li><span class="math inline">\(\mu^*(E_1)\le\mu^*(E_2)\)</span> if <span class="math inline">\(E_1\subset E_2\)</span>（单调性）；</li>
+<li><span class="math inline">\(E\in R\Rightarrow\mu^*(E)=\mu(E)\)</span>；</li>
+<li><span class="math inline">\(\mu^*\big(\bigcup_{i=1}^{\infty}E_i\big)\le\sum_{i=1}^{\infty}\mu^*(E_i)\)</span>（次可列可加性）。</li>
+</ol>
+<p><em>次可列可加性证明</em>：<span class="math inline">\(\forall\varepsilon&gt;0\)</span>，对每个 <span class="math inline">\(E_i\)</span> 取覆盖 <span class="math inline">\(\{E_i^{(j)}\}_{j}\subset R\)</span>，<span class="math inline">\(\bigcup_j E_i^{(j)}\supset E_i\)</span>，使 <span class="math inline">\(\sum_j\mu^*(E_i^{(j)})\le\mu^*(E_i)+\frac{\varepsilon}{2^i}\)</span>（这里用 <span class="math inline">\(\mu(E_i^{(j)})=\mu^*(E_i^{(j)})\)</span>，因 <span class="math inline">\(E_i^{(j)}\in R\)</span>）。则 <span class="math inline">\(\{E_i^{(j)}\}_{i,j}\)</span> 是 <span class="math inline">\(\bigcup_i E_i\)</span> 的可列覆盖，且</p>
+<p><span class="math display">\[
+\mu^*\Big(\bigcup_i E_i\Big)\le\sum_i\sum_j\mu\big(E_i^{(j)}\big)\le\sum_i\mu^*(E_i)+\varepsilon,
+\]</span></p>
+<p>令 <span class="math inline">\(\varepsilon\to0\)</span> 即得。<span class="math inline">\(\blacksquare\)</span></p>
+</section>
+<section id="分割外测度推广" class="level3">
+<h3 data-anchor-id="分割外测度推广">11.2 分割外测度推广</h3>
+<p><span class="math display">\[
+\mu^*(F)=\sum_{i=1}^{n}\mu^*(F\cap E_i)
+\]</span></p>
+<p>当 <span class="math inline">\(X\)</span> 分解成有限个互不相交的 <span class="math inline">\(n\)</span> 个集 <span class="math inline">\(E_1,\dots,E_n\)</span>，且 <span class="math inline">\(E_1,\dots,E_n\)</span> 中至少 <span class="math inline">\(n-1\)</span> 个属于 <span class="math inline">\(R\)</span> 时成立（只能切有限次——由次可加性与测度在 <span class="math inline">\(R\)</span> 上的可加性配合得到）。</p>
+</section>
+<section id="mu-可测集与-carathéodory-条件" class="level3">
+<h3 data-anchor-id="mu-可测集与-carathéodory-条件">11.3 <span class="math inline">\(\mu^*\)</span>-可测集与 Carathéodory 条件</h3>
+<p>设 <span class="math inline">\(\mu\)</span> 为 <span class="math inline">\(R\)</span> 上测度，<span class="math inline">\(\mu^*\)</span> 为 <span class="math inline">\(\mu\)</span> 的外测度，<span class="math inline">\(E\in H(R)\)</span>。如果 <span class="math inline">\(\forall F\in H(R)\)</span> 有</p>
+<p><span class="math display">\[
+\mu^*(F)=\mu^*(F\cap E)+\mu^*(F\setminus E),
+\]</span></p>
+<p>则称 <span class="math inline">\(E\)</span> 为 <strong><span class="math inline">\(\mu^*\)</span>-可测集</strong>（Carathéodory 条件，“分割测量”）。</p>
+<p><strong>验证 <span class="math inline">\(R\)</span> 中元都是 <span class="math inline">\(\mu^*\)</span>-可测集</strong>：if <span class="math inline">\(E\in R\)</span>，则对 <span class="math inline">\(\forall F\in H(R)\)</span>，由次可加性只要证</p>
+<p><span class="math display">\[
+\mu^*(F)\ge\mu^*(F\cap E)+\mu^*(F\setminus E).
+\]</span></p>
+<p>由定义，取 <span class="math inline">\(\{E_i\}\subset R\)</span> 使得 <span class="math inline">\(F\subset\bigcup_i E_i\)</span> 且 <span class="math inline">\(\mu^*(F)+\varepsilon\ge\sum_{i=1}^{\infty}\mu^*(E_i)\)</span>。注意 <span class="math inline">\(E_i=(E_i\cap E)\cup(E_i\setminus E)\)</span>，且 <span class="math inline">\(E_i\cap E,\ E_i\setminus E\in R\)</span>（环对交、差封闭），由 <span class="math inline">\(\mu\)</span> 在 <span class="math inline">\(R\)</span> 上的可加性 <span class="math inline">\(\mu^*(E_i)=\mu^*(E_i\cap E)+\mu^*(E_i\setminus E)\)</span>。故</p>
+<p><span class="math display">\[
+\sum_i\mu^*(E_i)=\sum_i\mu^*(E_i\cap E)+\sum_i\mu^*(E_i\setminus E)\ge\mu^*\Big(\bigcup_i(E_i\cap E)\Big)+\mu^*\Big(\bigcup_i(E_i\setminus E)\Big)\ge\mu^*(F\cap E)+\mu^*(F\setminus E).
+\]</span></p>
+<p>（用到次可加性与单调性。）令 <span class="math inline">\(\varepsilon\to0\)</span> 得 <span class="math inline">\(\mu^*(F)\ge\mu^*(F\cap E)+\mu^*(F\setminus E)\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>引理</strong>：<span class="math inline">\(\mu^*\)</span>-可测集全体 <span class="math inline">\(R^*\)</span> 是环（即对并、差封闭）。</p>
+<p><em>证明</em>：设 <span class="math inline">\(E_1,E_2\in R^*\)</span>，即对 <span class="math inline">\(\forall F\in H(R)\)</span>，</p>
+<p><span class="math display">\[
+\begin{cases}\mu^*(F)=\mu^*(F\setminus E_1)+\mu^*(F\cap E_1)\\ \mu^*(F)=\mu^*(F\setminus E_2)+\mu^*(F\cap E_2)\end{cases}
+\]</span></p>
+<p>则（依次用 <span class="math inline">\(E_1\)</span>、<span class="math inline">\(E_2\)</span> 作分割）：</p>
+<p><span class="math display">\[
+\mu^*(F)=\mu^*\big(F\setminus(E_1\cup E_2)\big)+\mu^*\big(F\cap(E_1\cup E_2)\big)
+\]</span></p>
+<p>具体展开：</p>
+<p><span class="math display">\[\begin{aligned}
+\mu^*(F)&amp;=\mu^*(F\setminus E_1)+\mu^*(F\cap E_1)\\
+&amp;=\mu^*\big((F\setminus E_1)\setminus E_2\big)+\mu^*\big((F\setminus E_1)\cap E_2\big)+\mu^*\big((F\cap E_1)\setminus E_2\big)+\mu^*(F\cap E_1\cap E_2)\\
+&amp;=\mu^*\big(F\setminus(E_1\cup E_2)\big)+\mu^*(F\cap E_2\setminus E_1)+\mu^*(F\cap E_1\setminus E_2)+\mu^*(F\cap E_1\cap E_2).
+\end{aligned}\]</span></p>
+<p>① 对 <span class="math inline">\(\mu^*(F\cap(E_1\cup E_2))\)</span> 用 <span class="math inline">\(E_1\)</span> 分割：</p>
+<p><span class="math display">\[
+\mu^*\big(F\cap(E_1\cup E_2)\big)=\mu^*\big(F\cap(E_1\cup E_2)\cap E_1\big)+\mu^*\big(F\cap(E_1\cup E_2)\setminus E_1\big)=\mu^*(F\cap E_1)+\mu^*(F\cap E_2\setminus E_1),
+\]</span></p>
+<p>再对首项用 <span class="math inline">\(E_2\)</span> 分割 <span class="math inline">\(=\mu^*(F\cap E_1\cap E_2)+\mu^*(F\cap E_1\setminus E_2)+\mu^*(F\cap E_2\setminus E_1)\)</span>，恰为上式后三项之和，故</p>
+<p><span class="math display">\[
+\mu^*(F)=\mu^*\big(F\setminus(E_1\cup E_2)\big)+\mu^*\big(F\cap(E_1\cup E_2)\big),
+\]</span></p>
+<p>即 <span class="math inline">\(E_1\cup E_2\in R^*\)</span>。</p>
+<p>② 对差集：<span class="math inline">\(\mu^*(F)=\mu^*\big(F\setminus(E_1\setminus E_2)\big)+\mu^*\big(F\cap(E_1\setminus E_2)\big)\)</span>。展开验证：</p>
+<p><span class="math display">\[
+\mu^*\big(F\setminus(E_1\setminus E_2)\big)=\mu^*\big((F\setminus E_1)\cup(F\cap E_2)\big)\ \text{侧}+\ \mu^*(F\cap E_1\setminus E_2),
+\]</span></p>
+<p>利用 <span class="math inline">\(E_1,E_2\)</span> 的可测性逐次分割可得</p>
+<p><span class="math display">\[
+\mu^*(F)=\mu^*(F\setminus E_1)+\mu^*(F\cap E_1\setminus E_2)+\mu^*(F\cap E_2)=\mu^*\big(F\setminus(E_1\setminus E_2)\big)+\mu^*\big(F\cap(E_1\setminus E_2)\big).\ \checkmark
+\]</span></p>
+<p>故 <span class="math inline">\(R^*\)</span> 对并、差封闭，是环。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>定理</strong>：<span class="math inline">\(\mu^*\)</span>-可测集全体 <span class="math inline">\(R^*\)</span> 为 <span class="math inline">\(\sigma\)</span>-环，且 <span class="math inline">\(\mu^*\)</span> 为 <span class="math inline">\(R^*\)</span> 上的测度。</p>
+<p><em>要点</em>：设 <span class="math inline">\(\{E_i\}\subset R^*\)</span> 互不相交，要证 <span class="math inline">\(\mu^*(F)=\mu^*(F\cap E)+\mu^*(F\setminus E)\)</span>（<span class="math inline">\(E=\bigcup_i E_i\)</span>，<span class="math inline">\(F\in H(R)\)</span>）。由次可加性，只要证 <span class="math inline">\(\mu^*(F)\ge\mu^*(F\cap E)+\mu^*(F\setminus E)\)</span>。利用”分割外测度”（11.2 的有限分割形式）及单调性令 <span class="math inline">\(n\to\infty\)</span> 过渡，得有限可加性 <span class="math display">\[
+\mu^*(F)\ge\sum_{i=1}^{n}\mu^*(F\cap E_i)+\mu^*(F\setminus E)\ \Rightarrow\ \mu^*(F)\ge\sum_{i=1}^{\infty}\mu^*(F\cap E_i)+\mu^*(F\setminus E)\ge\mu^*(F\cap E)+\mu^*(F\setminus E),
+\]</span> 故 <span class="math inline">\(E\in R^*\)</span>，且取 <span class="math inline">\(F=E\)</span> 即得可列可加性：<span class="math inline">\(\mu^*(E)=\sum_{i=1}^{\infty}\mu^*(E_i)\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>流程总结</strong>：集 <span class="math inline">\(X\)</span> 的子集形成环 <span class="math inline">\(R\)</span>，<span class="math inline">\(R\)</span> 上有测度 <span class="math inline">\(\mu\)</span>；<span class="math inline">\(R\)</span> 延拓（“覆盖”）成 <span class="math inline">\(H(R)\)</span>（<span class="math inline">\(\sigma\)</span>-环），由 <span class="math inline">\(\mu\)</span> 诱导出外测度 <span class="math inline">\(\mu^*\)</span>（不一定有可加性，只有次可加性）；经 <strong>Carathéodory 条件</strong> 筛出 <span class="math inline">\(\mu^*\)</span>-可测集全体 <span class="math inline">\(R^*\)</span>（是 <span class="math inline">\(\sigma\)</span>-环，<span class="math inline">\(R\)</span> 中元都是 <span class="math inline">\(\mu^*\)</span>-可测集），<span class="math inline">\(\mu^*\)</span> 在 <span class="math inline">\(R^*\)</span> 上有可列可加性，即为测度。</p>
+<p><strong>考查 <span class="math inline">\(R^*\)</span> 与 <span class="math inline">\(S(R)\)</span> 的关系</strong>：<span class="math inline">\(E\in R^*\)</span>，<span class="math inline">\(\mu^*(E)&lt;+\infty\)</span>，则必有 <span class="math inline">\(F\in S(R)\)</span>，使得 <span class="math inline">\(F\supset E\)</span>，且 <span class="math inline">\(\mu^*(F\setminus E)=0\)</span>。（即：可测集与 <span class="math inline">\(S(R)\)</span> 中某集只差一个零集——<span class="math inline">\(R^*\)</span> 是 <span class="math inline">\(S(R)\)</span> 关于 <span class="math inline">\(\mu^*\)</span> 的完备化。）</p>
+</section>
+</section>
+<section id="十二卷积与磨光逼近" class="level2">
+<h2 data-anchor-id="十二卷积与磨光逼近">十二、卷积与磨光逼近</h2>
+<p>取磨光核 <span class="math inline">\(\rho_\delta(y-x):=\frac{1}{\delta^m}\rho\big(\frac{y-x}{\delta}\big)\)</span>，<span class="math inline">\(\rho\in C_c^\infty\big(B(0,1)\big)\)</span>，<span class="math inline">\(\int\rho=1\)</span>，作卷积</p>
+<p><span class="math display">\[
+\chi_E*\rho_\delta(x):=\int_{\mathbb{R}^m}\chi_E(x)\,\rho_\delta(y-x)\,dx=\int_{\mathbb{R}^m}\chi_E(y)\,\rho_\delta(x-y)\,dy.
+\]</span></p>
+<p><strong>断言</strong>：<span class="math inline">\(\chi_E*\rho_\delta\)</span> 有无限阶导数，且在 <span class="math inline">\(E\)</span> 的 <span class="math inline">\(\delta\)</span>-邻域外有紧支集性质（支集含于 <span class="math inline">\(A=\{E\cup M\}\)</span>，<span class="math inline">\(M=\{y\mid d(x,y)\le\delta,\ x\in E\}\)</span>）。</p>
+<p><em>验证可微性</em>：</p>
+<p><span class="math display">\[
+\lim_{h\to 0}\frac{\chi_E*\rho_\delta(x+he)-\chi_E*\rho_\delta(x)}{h}=\int\chi_E(y)\lim_{h\to0}\frac{\rho_\delta(x-y+he)-\rho_\delta(x-y)}{h}\,dy
+\]</span></p>
+<p><span class="math display">\[
+=\int\chi_E(y)\,\frac{\partial\rho_\delta(y-x)}{\partial x}\,dy\quad(\text{保持此偏导数形式})
+\]</span></p>
+<p>——注意到 <span class="math inline">\(\rho_\delta\in C_c^\infty(\mathbb{R}^m)\)</span>，<span class="math inline">\(\frac{\partial\rho_\delta}{\partial x}\in C_c^\infty(\mathbb{R}^m)\)</span>，差商被控制函数一致控制，可用控制收敛定理换序。归纳即得任意阶导数。</p>
+<p><strong>用磨光逼近 <span class="math inline">\(\chi_E\)</span></strong>：作 <span class="math inline">\(E\)</span> 的两侧”延拓”：</p>
+<p><span class="math display">\[
+E_1:=\{y\mid d(y,x)\le\varepsilon,\ x\in E\}\quad(\text{向外}\varepsilon),\qquad E_2:=\{y\in E\mid d(y,\partial E)\ge 3\varepsilon\}\ (\text{向内收缩}),
+\]</span></p>
+<p>对 <span class="math inline">\(E\)</span> 进行磨光运算，参数取 <span class="math inline">\(\varepsilon\)</span> 即可：<span class="math inline">\(\chi_{E}*\rho_\varepsilon\)</span> 在 <span class="math inline">\(E_2\)</span> 上取值 <span class="math inline">\(1\)</span>，在 <span class="math inline">\(E_1^c\)</span> 上取值 <span class="math inline">\(0\)</span>，中间光滑过渡，从而 <span class="math inline">\(\big|\chi_E*\rho_\varepsilon-\chi_E\big|\)</span> 只在一薄层（测度任意小）上非零。</p>
+<p><strong>与依测度/L¹ 逼近的衔接</strong>：对 <span class="math inline">\(\{f_n\}\subset L(E,\mu)\)</span> 与极限 <span class="math inline">\(\varphi\)</span>，</p>
+<p><span class="math display">\[
+\int|f_n-\varphi|\,d\mu=\int_{E_n}|f_n-\varphi|\,d\mu+\int_{E\setminus E_n}|f_n-\varphi|\,d\mu,
+\]</span></p>
+<p>其中 <span class="math inline">\(E_n:=\{x\mid |f_n(x)-\varphi(x)|&gt;\sigma\}\)</span> 满足 <span class="math inline">\(\mu(E_n)&lt;\varepsilon\)</span>（依测度收敛），分段控制即得积分收敛。</p>
+<p><strong>一般测度空间上的 Lebesgue 控制收敛</strong>：设 <span class="math inline">\(\{f_n(x)\}_{n\in\mathbb{N}}\subset L(E,\mu)\)</span>，</p>
+<p><span class="math display">\[
+\begin{cases}|f_n(x)|\le F(x)\in L(E,\mu),\\ f_n(x)\xrightarrow[\mu]{}\varphi(x)\in F(E,\mu)\ (\text{依测度}),\end{cases}\qquad \forall\varepsilon,\delta&gt;0,\ \exists N,\ \text{当 }n&gt;N\text{ 时}\ \mu\{|\varphi(x)-f_n(x)|&gt;\delta\}&lt;\varepsilon,
+\]</span></p>
+<p>证 <span class="math inline">\(\varphi(x)\in L(E,\mu)\)</span>。</p>
+<p><em>思路</em>：由于 <span class="math inline">\(\{f_n(x)\}\subset L(E,\mu)\)</span>，<span class="math inline">\(f_n(x)\)</span> 可测；<span class="math inline">\(f_n(x)\xrightarrow[\mu]{}\varphi(x)\)</span>，由 Riesz 定理存在子列 <span class="math inline">\(f_{n_k}\to\varphi\)</span> a.e.，可测函数列的极限也可测。只要证明 <span class="math inline">\(\int\varphi(x)dx\)</span> 有界即可。</p>
+<p>不妨设 <span class="math inline">\(f_n\)</span> 单调增（如果不是单调增可取 <span class="math inline">\(f_{n_k}\)</span> 子列，或考虑 <span class="math inline">\(|\varphi-f_{n_k}|\)</span>，后者同样被控制）。记 <span class="math inline">\(E_n:=\mu\{|\varphi(x)-f_n(x)|&gt;\delta\}&lt;\frac{\varepsilon}{2}\)</span>，则</p>
+<p><span class="math display">\[
+\int|\varphi(x)-f_n(x)|\,dx\le\int_{E_n}\big(|\varphi(x)|+|f_n(x)|\big)dx+\int_{E\setminus E_n}\delta\,dx\le\delta\,\mu(E\setminus E_n)+2\int_{E_n}|F(x)|dx.
+\]</span></p>
+<p>由积分的绝对连续性，<span class="math inline">\(\mu(E_n)\)</span> 充分小时 <span class="math inline">\(\int_{E_n}|F|dx\)</span> 任意小；又 <span class="math inline">\(\delta\)</span> 任意小，故 <span class="math inline">\(\int|\varphi-f_n|dx\to0\)</span>，进而</p>
+<p><span class="math display">\[
+\Big|\int|\varphi|dx-\int|f_n|dx\Big|\le\int\big||\varphi|-|f_n|\big|dx\le\int|\varphi-f_n|dx\to0,
+\]</span></p>
+<p>（用到 <span class="math inline">\(||a|-|b||\le|a-b|\)</span>，<span class="math inline">\(|a+b|\le|a|+|b|\)</span>，<span class="math inline">\(|a|\le|a-b|+|b|\)</span>），故 <span class="math inline">\(\int|\varphi|dx=\lim_n\int|f_n|dx\le\int|F|dx&lt;+\infty\)</span>，即 <span class="math inline">\(\varphi\in L(E,\mu)\)</span>。<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>单调收敛（Levi）的另一处理</strong>：设 <span class="math inline">\(f_n(x)\le f_{n+1}(x)\)</span>，<span class="math inline">\(\sup_n\int_E f_n(x)\,d\mu&lt;+\infty\)</span>，写</p>
+<p><span class="math display">\[
+\lim_n f_n(x)=\lim_n\big[f_1+(f_2-f_1)+\dots+(f_n-f_{n-1})\big]=\lim_n\sum_{i=1}^{n}g_i,\quad g_i:=f_i-f_{i-1}\ge 0\ \text{a.e.},
+\]</span></p>
+<p><span class="math inline">\(\sup_n\int\sum_{i=1}^{n}g_i\,d\mu&lt;+\infty\)</span>，由级数形式的 Levi 定理（对非负项级数逐项积分），<span class="math inline">\(\lim_n\sum_i g_i=\sum_i g_i\)</span> a.e. 有限且可积，即 <span class="math inline">\(f_n\to f\)</span> a.e. 且 <span class="math inline">\(\int f=\lim_n\int f_n\)</span>。换言之：<span class="math inline">\(\exists\)</span> 零测集 <span class="math inline">\(E_0\)</span>（<span class="math inline">\(\mu(E_0)=0\)</span>），在 <span class="math inline">\(E\setminus E_0\)</span> 上 <span class="math inline">\(f_n(x)\)</span> 收敛；且对 <span class="math inline">\(\varepsilon&gt;0\)</span>，<span class="math inline">\(\exists N\)</span>，当 <span class="math inline">\(n&gt;N\)</span> 时 <span class="math inline">\(\int|f_n-f|&lt;\varepsilon\)</span>。</p>
+</section>
+<section id="十三二重积分与-fubini-定理框架" class="level2">
+<h2 data-anchor-id="十三二重积分与-fubini-定理框架">十三、二重积分与 Fubini 定理（框架）</h2>
+<p>设 <span class="math inline">\(I,J\)</span> 为 <span class="math inline">\(\mathbb{R}^1\)</span> 上有界区间（开闭皆可），<span class="math inline">\(\Omega:=I\times J\)</span> 为 <span class="math inline">\(\mathbb{R}^2\)</span> 上有界矩形。定义面积 <span class="math inline">\(|\Omega|:=|I\times J|:=|I|\times|J|\)</span>。</p>
+<p><strong>阶梯函数</strong>：<span class="math inline">\(w:\mathbb{R}^2\to\mathbb{R}^1\)</span>，设 <span class="math inline">\(D_1,D_2,\dots,D_n\)</span> 为两两无公共内点的矩形，<span class="math inline">\(w\)</span> 在 <span class="math inline">\(D_k\)</span> 内部取常数，在 <span class="math inline">\(\bigcup_k D_k\)</span> 外取 <span class="math inline">\(0\)</span>，则称 <span class="math inline">\(w\)</span> 为 <span class="math inline">\(\mathbb{R}^2\)</span> 上的阶梯函数（<span class="math inline">\(\mathcal{T}\)</span> 函数）。</p>
+<p><strong>二维零集</strong>：<span class="math inline">\(A\subset\mathbb{R}^2\)</span>，<span class="math inline">\(\forall\varepsilon&gt;0\)</span>，<span class="math inline">\(\exists\,\{D_h\mid h\in H\}\)</span>（矩形族）使 <span class="math inline">\(A\subset\bigcup_{h\in H}D_h\)</span> 且 <span class="math inline">\(\sum_{h\in H}|D_h|&lt;\varepsilon\)</span>。</p>
+<p><strong>BL 类（<span class="math inline">\(M\)</span> 类）</strong>：<span class="math inline">\(f:\Omega\to\overline{\mathbb{R}}=[-\infty,+\infty]\)</span>，<span class="math inline">\(\exists\{w_n\}\)</span> 为 <span class="math inline">\(\Omega\)</span> 上阶梯函数列，使得当 <span class="math inline">\(n\to\infty\)</span> 时 <span class="math inline">\(w_n\to f\)</span> a.e.，则称 <span class="math inline">\(f\)</span> 为 <span class="math inline">\(\Omega\)</span> 上<strong>可测函数</strong>或 <span class="math inline">\(M\)</span> 类函数，记 <span class="math inline">\(f\in M(\Omega)\)</span>。</p>
+<p><span class="math inline">\(M(\Omega)\)</span> 的特残子类（BL 类）：<span class="math inline">\(\{w_n\}\uparrow\)</span>，<span class="math inline">\(\lim_n w_n=s\)</span> a.e.，则 <span class="math inline">\(n\to\infty\)</span> 时 <span class="math inline">\(\iint_\Omega w_n\,dxdy\)</span> 的极限称为 <span class="math inline">\(s\)</span> 在 <span class="math inline">\(\Omega\)</span> 上的 L-积分：</p>
+<p><span class="math display">\[
+(L)\text{-}\!\iint_\Omega s\,dxdy:=\lim_n\iint_\Omega w_n\,dxdy,\qquad\text{当}(L)\text{-}\!\iint_\Omega s\,dxdy&lt;+\infty\text{ 时称 }s\text{ 为 BL 类},\ s\in BL(\Omega).
+\]</span></p>
+<p><strong>L 类</strong>：<span class="math inline">\(f:\Omega\to[-\infty,+\infty]\)</span>，<span class="math inline">\(\exists\,s,t\in BL(\Omega)\)</span>，<span class="math inline">\(f=s-t\)</span>，则称 <span class="math inline">\(f\)</span> 为 <span class="math inline">\(\Omega\)</span> 上的 L-可积函数，<span class="math inline">\(f\in L(\Omega)\)</span>，</p>
+<p><span class="math display">\[
+(L)\text{-}\!\iint_\Omega f\,dxdy:=\iint_\Omega s\,dxdy-\iint_\Omega t\,dxdy.
+\]</span></p>
+<p>（此框架与一维完全平行；Fubini 定理给出二重积分与累次积分的换序：<span class="math inline">\(f\in L(\Omega)\Rightarrow\)</span> 两个累次积分存在且都等于二重积分。）</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

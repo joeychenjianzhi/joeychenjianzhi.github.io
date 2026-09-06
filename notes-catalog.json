@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Real Analysis",
+    "description": "复旦大学实分析课程笔记整理，涵盖 Lebesgue 积分与测度论等内容。",
+    "category": "数学",
+    "tags": [
+      "实分析",
+      "Lebesgue 积分",
+      "测度论"
+    ],
+    "href": "published-notes/real-analysis-note.html",
+    "type": "markdown",
+    "updated": "2026-09-03",
+    "managed": true
+  },
+  {
+    "title": "Macro",
+    "description": "从‘宏观开始’及其分支中提取的经济学知识原文，保留推导、直觉、例子和研究路线",
+    "category": "经济学",
+    "tags": [],
+    "href": "published-notes/macro.html",
+    "type": "markdown",
+    "updated": "2026-09-03",
+    "managed": true
+  }
+]
